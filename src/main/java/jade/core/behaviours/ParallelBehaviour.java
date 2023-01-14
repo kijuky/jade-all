@@ -40,7 +40,7 @@ import jade.core.Agent;
  
  @author Giovanni Rimassa - Universita` di Parma
  @author Giovanni Caire - Telecom Italia Lab
- @version $Date$ $Revision$
+ @version $Date: 2010-10-14 15:27:14 +0200 (ju., 14 oct. 2010) $ $Revision: 6375 $
  
  */
 public class ParallelBehaviour extends CompositeBehaviour {

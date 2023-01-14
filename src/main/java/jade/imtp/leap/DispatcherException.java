@@ -36,7 +36,7 @@ package jade.imtp.leap;
 
 /**
  * @author Giovanni Caire - TILAB
- * @version $Date$ $Revision$
+ * @version $Date: 2010-04-08 15:54:18 +0200 (ju., 08 abr. 2010) $ $Revision: 6298 $
  */
 class DispatcherException extends Exception {
 

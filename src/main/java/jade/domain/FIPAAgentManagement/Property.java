@@ -38,7 +38,7 @@ import jade.content.Concept;
  name and value.
  @see jade.domain.FIPAAgentManagement.FIPAManagementOntology
  @author Fabio Bellifemine - CSELT S.p.A.
- @version $Date$ $Revision$
+ @version $Date: 2022-12-02 17:52:02 +0100 (vi., 02 dic. 2022) $ $Revision: 6870 $
  */
 public class Property implements Concept {
 
@@ -146,7 +146,6 @@ public class Property implements Concept {
 		return new Property(name, value);
 	}
 
-	@Override
 	public String toString() {
 		return "Property [name=" + name + ", value=" + value.toString() + "]";
 	}

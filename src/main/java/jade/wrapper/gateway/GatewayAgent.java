@@ -17,7 +17,7 @@ import jade.util.Logger;
  * @see JadeGateway
  * @see GatewayBehaviour
  * @author Fabio Bellifemine, Telecom Italia LAB
- * @version $Date$ $Revision$
+ * @version $Date: 2015-03-10 12:58:25 +0100 (ma., 10 mar. 2015) $ $Revision: 6749 $
  **/
 public class GatewayAgent extends Agent {
 

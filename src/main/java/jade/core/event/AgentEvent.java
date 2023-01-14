@@ -37,7 +37,7 @@ import jade.security.JADEPrincipal;
    configuration.
 
    @author Giovanni Rimassa - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2004-04-23 11:08:16 +0200 (vi., 23 abr. 2004) $ $Revision: 4988 $
  */
 public class AgentEvent extends JADEEvent {
 

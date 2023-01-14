@@ -49,7 +49,7 @@ import jade.tools.dfgui.DFGUI;
  /**
  * This class extends the AppletRequestProto in order to send a request for a FIPA Action.
  * @author Tiziana Trucco - CSELT S.p.A.
- * @version $Date$ $Revision$
+ * @version $Date: 2003-02-25 13:29:42 +0100 (ma., 25 feb. 2003) $ $Revision: 3687 $
  */
 
 public class FIPAAppletRequestProto extends AppletRequestProto

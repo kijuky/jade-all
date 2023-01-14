@@ -30,7 +30,7 @@ package jade.core;
   This exception is thrown when trying to create an agent with an
   already existing name.
 @author Giovanni Rimassa - Universita` di Parma
-@version $Date$ $Revision$
+@version $Date: 2005-01-10 17:14:29 +0100 (lu., 10 ene. 2005) $ $Revision: 5513 $
 */
 public class NameClashException extends Exception {
 

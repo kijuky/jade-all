@@ -87,7 +87,7 @@ import jade.domain.FIPANames.InteractionProtocol;
  * the usage of this class.
  *
  * @author Jerome Picault - Motorola Labs
- * @version $Date$ $Revision$
+ * @version $Date: 2005-09-16 15:54:46 +0200 (vi., 16 sep. 2005) $ $Revision: 5780 $
  * @since JADE3.1
  * @see ProposeResponder
  * @see AchieveREInitiator

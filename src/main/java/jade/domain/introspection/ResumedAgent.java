@@ -33,7 +33,7 @@ import jade.core.ContainerID;
    suspended agent within the platform.
 
    @author Michele Tomaiuolo -  Universita' di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2003-11-19 17:04:37 +0100 (mi., 19 nov. 2003) $ $Revision: 4567 $
 */
 
 public class ResumedAgent implements Event {

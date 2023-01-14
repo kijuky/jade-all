@@ -41,7 +41,7 @@ import java.text.*;
  * The <code>TimeChooser</code> class can be used to let the user
  * define a certain point in time by means of a dialog window.<p> <p>
  * @author Giovanni Rimassa - Universita' di Parma
- * @version $Date$ $Revision$
+ * @version $Date: 2010-04-15 11:26:09 +0200 (ju., 15 abr. 2010) $ $Revision: 6311 $
 
  */
 

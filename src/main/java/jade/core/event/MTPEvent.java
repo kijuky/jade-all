@@ -32,7 +32,7 @@ import jade.domain.FIPAAgentManagement.Envelope;
    This class represents an event related to the MTP configuration.
 
    @author Giovanni Rimassa - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2002-08-28 17:14:13 +0200 (mi., 28 ago. 2002) $ $Revision: 3354 $
  */
 public class MTPEvent extends JADEEvent {
 

@@ -30,7 +30,7 @@ import jade.core.AID;
 /**
    
    @author Tiziana Trucco - CSELT S.p.A.
-   @version $Date$ $Revision$
+   @version $Date: 2001-04-18 18:26:13 +0200 (mi., 18 abr. 2001) $ $Revision: 2180 $
  */
 class AddRemotePlatformAction extends FixedAction
 {

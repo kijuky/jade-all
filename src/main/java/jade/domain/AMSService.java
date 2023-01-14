@@ -75,7 +75,7 @@ import jade.content.onto.OntologyException;
  * <br>
  *
  * @author Fabio Bellifemine - CSELT S.p.A.
- @version $Date$ $Revision$ 
+ @version $Date: 2012-09-10 10:53:21 +0200 (lu., 10 sep. 2012) $ $Revision: 6588 $ 
  **/
 public class AMSService extends FIPAService {
 	

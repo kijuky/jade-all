@@ -39,7 +39,7 @@ into appropriate objects(e.g <code>java.lang.Integer</code>).
 
 @see jade.gui.GuiAgent
 @author Giovanni Caire - CSELT S.p.A.
-@version $Date$ $Revision$
+@version $Date: 2003-11-20 11:55:37 +0100 (ju., 20 nov. 2003) $ $Revision: 4572 $
 */
 public class GuiEvent 
 {

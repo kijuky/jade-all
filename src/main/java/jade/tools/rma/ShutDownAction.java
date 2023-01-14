@@ -26,7 +26,7 @@ package jade.tools.rma;
 /**
    
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2000-12-01 18:58:07 +0100 (vi., 01 dic. 2000) $ $Revision: 2003 $
  */
 
  class ShutDownAction extends FixedAction{

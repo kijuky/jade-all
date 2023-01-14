@@ -64,7 +64,7 @@ import org.apache.commons.codec.binary.Base64;
 * SLParser. This same parser embeds also lower profiles of SL, namely SL-0, SL-1 and SL-2.
 * @author Fabio Bellifemine, TILab S.p.A. (formerly CSELT S.p.A.)
 * @author Nicolas Lhuillier (Motorola) (added support for PREFIXBYTELENGTHENCODEDSTRING)
-* @version $Date$ $Revision$
+* @version $Date: 2010-05-27 12:13:51 +0200 (ju., 27 may. 2010) $ $Revision: 6348 $
 **/
 class SLParser {
 

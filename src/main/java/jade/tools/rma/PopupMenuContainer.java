@@ -30,7 +30,7 @@ import javax.swing.JMenuItem;
 /**
    
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2004-01-07 18:01:33 +0100 (mi., 07 ene. 2004) $ $Revision: 4760 $
  */
 class PopupMenuContainer extends JPopupMenu{
 

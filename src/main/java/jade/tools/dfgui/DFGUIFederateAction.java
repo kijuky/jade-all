@@ -38,7 +38,7 @@ import jade.gui.GuiEvent;
 
 /**
 @author Tiziana Trucco - CSELT S.p.A
-@version $Date$ $Revision$
+@version $Date: 2000-12-01 15:48:38 +0100 (vi., 01 dic. 2000) $ $Revision: 1991 $
 */
 
 class DFGUIFederateAction extends AbstractAction

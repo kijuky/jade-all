@@ -36,7 +36,7 @@ import java.io.*; // used only for debugging purposes
  * Implementation of a RoundList with get/insert methods relative 
  * to the current element
  * @author Fabio Bellifemine - TILab 
- * @version $Date$ $Revision$
+ * @version $Date: 2005-11-03 11:40:16 +0100 (ju., 03 nov. 2005) $ $Revision: 5810 $
  **/
 public class RoundList implements Serializable{
 	private int cur=-1;

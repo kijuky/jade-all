@@ -124,7 +124,7 @@ import jade.util.leap.Serializable;
  * @author Fabio Bellifemine - TILab
  * @author Tiziana Trucco - TILab
  * @author Marco Monticone - TILab
- * @version $Date$ $Revision$
+ * @version $Date: 2016-03-28 17:07:43 +0200 (lu., 28 mar. 2016) $ $Revision: 6795 $
  * @since JADE2.5
  * @see ContractNetResponder
  * @see AchieveREInitiator

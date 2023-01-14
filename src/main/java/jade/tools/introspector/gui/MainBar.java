@@ -28,7 +28,7 @@ import javax.swing.*;
    The main menu bar.
 
    @author Andrea Squeri,Corti Denis,Ballestracci Paolo -  Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2002-08-28 16:50:19 +0200 (mi., 28 ago. 2002) $ $Revision: 3351 $
 */
 public class MainBar extends JMenuBar {
   private JMenu stateMenu;

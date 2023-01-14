@@ -33,7 +33,7 @@ import jade.content.AgentAction;
   user interface. 
 
    @author Tiziana Trucco -  CSELT s.p.a
-   @version $Date$ $Revision$
+   @version $Date: 2003-11-24 14:47:00 +0100 (lu., 24 nov. 2003) $ $Revision: 4597 $
 */
 public class ShowGui implements AgentAction {
 

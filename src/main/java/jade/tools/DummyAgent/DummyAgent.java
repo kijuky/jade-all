@@ -33,7 +33,7 @@ import jade.core.behaviours.Behaviour;
 
 /**
 @author Giovanni Caire - CSELT S.p.A
-@version $Date$ $Revision$
+@version $Date: 2009-04-08 11:41:41 +0200 (mi., 08 abr. 2009) $ $Revision: 6110 $
  */
 
 public class DummyAgent extends Agent 

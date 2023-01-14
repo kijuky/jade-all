@@ -29,7 +29,7 @@ import javax.swing.JMenuItem;
 /**
    
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2003-12-23 14:54:01 +0100 (ma., 23 dic. 2003) $ $Revision: 4735 $
  */
 class PopupMenuAgent extends JPopupMenu{
  public PopupMenuAgent(ActionProcessor actPro) {

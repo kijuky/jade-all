@@ -96,7 +96,7 @@ import java.util.Date;
  * @author Fabio Bellifemine - TILAB
  * @author Giovanni Caire - TILAB
  * @author Marco Monticone - TILAB
- * @version $Date$ $Revision$
+ * @version $Date: 2006-05-25 15:29:42 +0200 (ju., 25 may. 2006) $ $Revision: 5884 $
  */
 
 public class ContractNetResponder extends SSContractNetResponder {

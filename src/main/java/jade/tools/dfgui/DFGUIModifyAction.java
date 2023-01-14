@@ -42,7 +42,7 @@ import jade.util.Logger;
 
 /**
 @author Giovanni Caire - CSELT S.p.A
-@version $Date$ $Revision$
+@version $Date: 2004-07-19 17:54:06 +0200 (lu., 19 jul. 2004) $ $Revision: 5217 $
 */
 
 class DFGUIModifyAction extends AbstractAction

@@ -42,7 +42,7 @@ import java.util.Date;
  * However, developers should use <code>DFService</code> and <code>AMSService</code>
  * which provide specialized methods to communicate with the DF and the AMS.
  * @author Fabio Bellifemine - CSELT S.p.A.
- * @version $Date$ $Revision$  
+ * @version $Date: 2010-05-18 14:40:49 +0200 (ma., 18 may. 2010) $ $Revision: 6340 $  
  **/
 public class FIPAService {
 	private static int cnt = 0;

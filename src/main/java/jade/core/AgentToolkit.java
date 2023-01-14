@@ -33,7 +33,7 @@ import jade.util.leap.Properties;
 
 /**
 @author Giovanni Rimassa - Universita' di Parma
-@version $Date$ $Revision$
+@version $Date: 2007-09-03 09:45:22 +0200 (lu., 03 sep. 2007) $ $Revision: 5995 $
  */
 
 interface AgentToolkit {

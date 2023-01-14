@@ -73,7 +73,7 @@ import jade.util.leap.Iterator;
 * @see jade.proto.AchieveREResponder
 * 
 * @author Jerome Picault - Motorola Labs
-* @version $Date$ $Revision$
+* @version $Date: 2005-09-16 15:54:46 +0200 (vi., 16 sep. 2005) $ $Revision: 5780 $
 */
 
 public class ProposeResponder extends FSMBehaviour implements FIPANames.InteractionProtocol {

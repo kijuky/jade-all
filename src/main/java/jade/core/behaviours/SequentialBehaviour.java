@@ -38,7 +38,7 @@ import jade.core.Agent;
 
    @author Giovanni Rimassa - Universita` di Parma
    @author Giovanni Caire - Telecom Italia Lab
-   @version $Date$ $Revision$
+   @version $Date: 2011-04-19 17:10:42 +0200 (ma., 19 abr. 2011) $ $Revision: 6404 $
 
  */
 public class SequentialBehaviour extends SerialBehaviour {

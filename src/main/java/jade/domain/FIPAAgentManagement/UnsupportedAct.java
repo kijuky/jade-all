@@ -29,7 +29,7 @@ import jade.content.Predicate;
  * 
  * @see jade.domain.FIPAAgentManagement.FIPAManagementOntology
  * @author Fabio Bellifemine - CSELT S.p.A.
- * @version $Date$ $Revision$
+ * @version $Date: 2009-03-03 15:02:51 +0100 (ma., 03 mar. 2009) $ $Revision: 6097 $
  */
 
 public class UnsupportedAct extends NotUnderstoodException implements Predicate {

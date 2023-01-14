@@ -36,7 +36,7 @@ import java.util.Date;
    @see jade.domain.FIPAAgentManagement.FIPAManagementOntology
    @see jade.domain.AMSService
    @author Fabio Bellifemine - CSELT S.p.A.
-   @version $Date$ $Revision$
+   @version $Date: 2006-12-14 17:26:48 +0100 (ju., 14 dic. 2006) $ $Revision: 5916 $
  */
 public class DFAgentDescription implements Concept {
 

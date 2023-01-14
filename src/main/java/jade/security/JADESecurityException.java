@@ -29,7 +29,7 @@ package jade.security;
 	failures.
 	
 	@author Jerome Picault - Motorola Labs
-	@version $Date$ $Revision$
+	@version $Date: 2004-05-19 17:52:31 +0200 (mi., 19 may. 2004) $ $Revision: 5082 $
 */
 public class JADESecurityException extends Exception {
 

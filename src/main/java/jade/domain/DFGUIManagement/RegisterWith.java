@@ -33,7 +33,7 @@ import jade.content.AgentAction;
    This class implement the registerWith action.
    If allows the df to request to another df to register an agent.
    @author Elisabetta Cortese -  TiLab S.p.A.
-   @version $Date$
+   @version $Date: 2002-07-12 09:53:36 +0200 (vi., 12 jul. 2002) $
 */
 
 

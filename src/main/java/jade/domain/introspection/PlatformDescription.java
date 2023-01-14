@@ -35,7 +35,7 @@ import jade.domain.FIPAAgentManagement.APDescription;
    FIPA Agent Management ontology.
    
    @author Tiziana Trucco -  CSELT S.p.A.
-   @version $Date$ $Revision$
+   @version $Date: 2005-02-16 18:18:28 +0100 (mi., 16 feb. 2005) $ $Revision: 5552 $
 */
 public class PlatformDescription implements Event {
 

@@ -39,7 +39,7 @@ import jade.util.leap.Iterator;
  * This class implements the LEAP codec for ACLMessages.
  * @author Jerome Picault - Motorola Labs
  * @author Giovanni Caire - TILAB
- * @version $Date$ $Revision$
+ * @version $Date: 2011-05-26 17:36:42 +0200 (ju., 26 may. 2011) $ $Revision: 6411 $
  */
 public class LEAPACLCodec implements ACLCodec {
 

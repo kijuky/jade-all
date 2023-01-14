@@ -225,7 +225,7 @@ import jade.content.onto.basic.*;
  @author Elisabetta Cortese - TILAB S.p.A.
  @author Giovanni Caire - TILAB
  @author Roland Mungenast - Profactor
- @version $Date$ $Revision$
+ @version $Date: 2016-01-25 08:45:38 +0100 (lu., 25 ene. 2016) $ $Revision: 6789 $
  */
 public class df extends GuiAgent implements DFGUIAdapter {
 	//#APIDOC_EXCLUDE_BEGIN

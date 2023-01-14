@@ -24,7 +24,7 @@ Boston, MA  02111-1307, USA.
  * box appears providing informations about the authors and program version.
  * Javadoc documentation for the file
  * @author <a href="mailto:alessandro.beneventi@re.nettuno.it"> Alessandro Beneventi </a>
- * @version $Date$ $Revision$
+ * @version $Date: 2005-04-01 19:00:49 +0200 (vi., 01 abr. 2005) $ $Revision: 5646 $
  */
 
 package jade.tools.sniffer;

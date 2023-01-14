@@ -34,7 +34,7 @@ import jade.content.AgentAction;
    This class implements the searcOn action.
    It allows the dfApplet to request a search on another df.
    @author Elisabetta Cortese -  TiLab S.p.A.
-   @version $Date$
+   @version $Date: 2002-07-12 09:53:36 +0200 (vi., 12 jul. 2002) $
 */
 
 public class SearchOn implements AgentAction{

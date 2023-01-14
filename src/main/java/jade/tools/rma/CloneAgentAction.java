@@ -30,7 +30,7 @@ import jade.core.AID;
 /**
    
    @author Tiziana Trucco - CSELT S.p.A.
-   @version $Date$ $Revision$
+   @version $Date: 2002-12-13 14:34:24 +0100 (vi., 13 dic. 2002) $ $Revision: 3529 $
  */
 class CloneAgentAction extends AgentAction {
  

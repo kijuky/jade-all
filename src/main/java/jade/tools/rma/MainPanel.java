@@ -46,7 +46,7 @@ import jade.util.Logger;
 /**
 
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2010-04-12 18:07:05 +0200 (lu., 12 abr. 2010) $ $Revision: 6302 $
  */
 class MainPanel extends JPanel implements DropTargetListener, TreeSelectionListener {
 

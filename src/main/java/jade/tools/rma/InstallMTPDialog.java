@@ -26,7 +26,7 @@ package jade.tools.rma;
 /** 
  *
  * @author Giovanni Rimassa - Universita` di Parma
- * @version $Date$ $Revision$
+ * @version $Date: 2000-12-11 10:29:57 +0100 (lu., 11 dic. 2000) $ $Revision: 2017 $
  */
 class InstallMTPDialog extends javax.swing.JDialog {
 

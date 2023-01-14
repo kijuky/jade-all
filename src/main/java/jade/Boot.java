@@ -42,7 +42,7 @@ import jade.util.Logger;
  * @author Giovanni Caire - TILAB
  * @author Nicolas Lhuillier - Motorola
  * @author Jerome Picault - Motorola
- * @version $Date$ $Revision$
+ * @version $Date: 2010-04-19 16:16:41 +0200 (lu., 19 abr. 2010) $ $Revision: 6320 $
  *
  */
 public class Boot {

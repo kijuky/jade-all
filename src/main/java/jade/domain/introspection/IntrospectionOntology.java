@@ -48,7 +48,7 @@ import jade.domain.FIPAAgentManagement.APService;
  predicate defined in the ontology.</p><p></p>
  
  @author Giovanni Rimassa -  Universita' di Parma
- @version $Date$ $Revision$
+ @version $Date: 2018-03-19 11:25:13 +0100 (lu., 19 mar. 2018) $ $Revision: 6835 $
  
  */
 public class IntrospectionOntology extends Ontology implements IntrospectionVocabulary {

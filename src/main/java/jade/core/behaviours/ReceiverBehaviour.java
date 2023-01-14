@@ -46,7 +46,7 @@ import jade.lang.acl.MessageTemplate;
  
    
    @author Giovanni Rimassa - Universita' di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2003-11-25 09:24:45 +0100 (ma., 25 nov. 2003) $ $Revision: 4601 $
 
  */
 public final class ReceiverBehaviour extends Behaviour {

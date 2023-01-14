@@ -36,7 +36,7 @@ import jade.gui.AboutJadeAction;
 /**
    
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2004-07-19 14:49:58 +0200 (lu., 19 jul. 2004) $ $Revision: 5214 $
  */
   class MainMenu extends JMenuBar {
 

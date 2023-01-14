@@ -88,7 +88,7 @@ import jade.util.leap.List;
   * @author Fabio Bellifemine (CSELT S.p.A.)
   * @author Elisabetta Cortese (TiLab S.p.A.)
   * @author Giovanni Caire (TiLab S.p.A.)
-  @version $Date$ $Revision$ 
+  @version $Date: 2017-11-09 09:25:16 +0100 (ju., 09 nov. 2017) $ $Revision: 6832 $ 
   * 
   **/
 public class DFService extends FIPAService {

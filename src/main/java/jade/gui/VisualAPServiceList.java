@@ -37,7 +37,7 @@ import java.awt.Dialog;
 * @see jade.gui.VisualStringList
 * @see jade.domain.FIPAAgentManagement.APService
 * @author Tiziana Trucco - CSELT S.p.A
-* @version $Date$ $Revision$
+* @version $Date: 2003-11-20 11:55:37 +0100 (ju., 20 nov. 2003) $ $Revision: 4572 $
 */
 
 public class VisualAPServiceList extends VisualStringList

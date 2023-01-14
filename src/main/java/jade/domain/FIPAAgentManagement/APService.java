@@ -34,7 +34,7 @@ import jade.content.Concept;
    This class implements the concept of the fipa-agent-management ontology
    representing the description of a platform service. 
    @author Fabio Bellifemine - CSELT
-   @version $Date$ $Revision$
+   @version $Date: 2008-10-09 14:04:02 +0200 (ju., 09 oct. 2008) $ $Revision: 6051 $
 
  */
 public class APService implements Concept {

@@ -29,7 +29,7 @@ package jade.core;
   cannot be found in the agent platform data structures.
 
   @author Giovanni Rimassa - Universita` di Parma
-  @version $Date$ $Revision$
+  @version $Date: 2003-05-29 15:27:01 +0200 (ju., 29 may. 2003) $ $Revision: 4046 $
 */
 public class NotFoundException extends Exception {
 

@@ -38,7 +38,7 @@ import jade.lang.acl.ISO8601;
 
 /**
    @author Giovanni Caire - TILAB
-   @version $Date$ $Revision$
+   @version $Date: 2010-04-08 15:54:18 +0200 (ju., 08 abr. 2010) $ $Revision: 6298 $
  */
 public class SLFrameCodec implements jade.util.leap.Serializable {
 	public static final String NAME = "FIPA-SL";

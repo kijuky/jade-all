@@ -27,7 +27,7 @@ package jade.domain.FIPAAgentManagement;
  * 
  * @see jade.domain.FIPAAgentManagement.FIPAManagementOntology
  * @author Fabio Bellifemine - CSELT S.p.A.
- * @version $Date$ $Revision$
+ * @version $Date: 2008-10-06 16:36:33 +0200 (lu., 06 oct. 2008) $ $Revision: 6048 $
  */
 
 import jade.domain.FIPAException;

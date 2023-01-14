@@ -32,7 +32,7 @@ import jade.lang.acl.ACLMessage;
    This class represents the events related to ACL message passing.
 
    @author Giovanni Rimassa - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2004-10-05 10:35:16 +0200 (ma., 05 oct. 2004) $ $Revision: 5412 $
 
  */
 public class MessageEvent extends JADEEvent {

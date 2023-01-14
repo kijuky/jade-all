@@ -41,7 +41,7 @@ import System.Windows.Forms.*;
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
    <Br>
    <a href="mailto:a_soracchi@libero.it"> Andrea Soracchi(e-mail) </a>
-   @version $Date$ $Revision$
+   @version $Date: 2014-04-03 09:02:19 +0200 (ju., 03 abr. 2014) $ $Revision: 6710 $
    */
 
  class ActionProcessor {

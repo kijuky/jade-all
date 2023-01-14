@@ -37,7 +37,7 @@ import jade.util.Logger;
 
 /**
 @author Giovanni Caire - CSELT S.p.A
-@version $Date$ $Revision$
+@version $Date: 2008-10-09 14:04:02 +0200 (ju., 09 oct. 2008) $ $Revision: 6051 $
 */
 
 class MsgIndication

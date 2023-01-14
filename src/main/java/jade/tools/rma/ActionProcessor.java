@@ -34,7 +34,7 @@ import jade.gui.AgentTree;
 /**
  
  @author Francisco Regi, Andrea Soracchi - Universita` di Parma
- @version $Date$ $Revision$
+ @version $Date: 2020-08-20 14:21:30 +0200 (ju., 20 ago. 2020) $ $Revision: 6852 $
  */
 class ActionProcessor {
 	

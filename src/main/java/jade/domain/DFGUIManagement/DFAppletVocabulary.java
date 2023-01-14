@@ -5,7 +5,7 @@ import jade.domain.FIPAAgentManagement.FIPAManagementVocabulary;
 /**
    
    @author Elisabetta Cortese - TiLab S.p.A.
-   @version $Date$ $Revision$
+   @version $Date: 2003-08-26 11:15:34 +0200 (ma., 26 ago. 2003) $ $Revision: 4243 $
 */
 
 public interface DFAppletVocabulary extends FIPAManagementVocabulary {

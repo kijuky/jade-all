@@ -29,7 +29,7 @@ import jade.domain.FIPANames;
  * This interface provides a set of constants for the names of the protocols
  * already defined by FIPA.
  * @author Tiziana Trucco - TILab
- * @version $Date$ $Revision$
+ * @version $Date: 2003-02-26 10:35:39 +0100 (mi., 26 feb. 2003) $ $Revision: 3693 $
  @deprecated Use jade.domain.FIPANames.InteractionProtocol instead
  **/
 public interface FIPAProtocolNames extends FIPANames.InteractionProtocol {

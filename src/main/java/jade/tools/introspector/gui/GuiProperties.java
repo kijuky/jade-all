@@ -36,7 +36,7 @@ import jade.util.Logger;
    Javadoc documentation for the file
    @author Tiziana Trucco
    
-   @version $Date$ $Revision$
+   @version $Date: 2004-07-19 17:54:06 +0200 (lu., 19 jul. 2004) $ $Revision: 5217 $
  */
 
 /**

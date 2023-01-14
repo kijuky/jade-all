@@ -49,7 +49,7 @@ import jade.domain.DFGUIManagement.*;
  * @see jade.tools.SocketProxyAgent.SocketProxyAgent
  * 
  * @author Fabio Bellifemine - CSELT - 25/8/1999
- * @version $Date$ $Revision$
+ * @version $Date: 2004-07-19 17:54:06 +0200 (lu., 19 jul. 2004) $ $Revision: 5217 $
  */
 
 

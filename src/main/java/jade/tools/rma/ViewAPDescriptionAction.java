@@ -28,7 +28,7 @@ import jade.gui.AgentTree;
 /**
    
    @author Tiziana Trucco - CSELT S.p.A.
-   @version $Date$ $Revision$
+   @version $Date: 2005-11-03 10:14:43 +0100 (ju., 03 nov. 2005) $ $Revision: 5809 $
  */
 class ViewAPDescriptionAction extends PlatformAction {
 

@@ -39,7 +39,7 @@ import jade.core.AID;
   A gui for a DF must implements this interface.
 
   @author Tiziana Trucco - CSELT S.p.A.
-  @version $Date$ $Revision$
+  @version $Date: 2003-11-18 17:26:01 +0100 (ma., 18 nov. 2003) $ $Revision: 4564 $
 
 */
 

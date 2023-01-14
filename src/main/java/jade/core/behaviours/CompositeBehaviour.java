@@ -42,7 +42,7 @@ import jade.core.Agent;
 
    @author Giovanni Rimassa - Universita' di Parma
    @author Giovanni Caire - TILAB
-   @version $Date$ $Revision$
+   @version $Date: 2012-06-20 11:44:30 +0200 (mi., 20 jun. 2012) $ $Revision: 6573 $
 
  */
 public abstract class CompositeBehaviour extends Behaviour {

@@ -35,7 +35,7 @@ import java.util.Properties;
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
    <Br>
    <a href="mailto:a_soracchi@libero.it"> Andrea Soracchi(e-mail) </a>
-   @version $Date$ $Revision$
+   @version $Date: 2003-03-11 11:55:44 +0100 (ma., 11 mar. 2003) $ $Revision: 3784 $
  */
 
 /**

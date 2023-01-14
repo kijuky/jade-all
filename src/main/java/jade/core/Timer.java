@@ -33,7 +33,7 @@ This class is used by the JADE internal timing system to schedule
 actions after a given amount of time. It should not
 be used by application developers. 
 @author Giovanni Rimassa - Universita' di Parma
-@version $Date$ $Revision$
+@version $Date: 2007-03-05 11:02:22 +0100 (lu., 05 mar. 2007) $ $Revision: 5938 $
  */
 public class Timer {
 

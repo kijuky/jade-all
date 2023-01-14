@@ -40,7 +40,7 @@ import jade.security.Credentials;
  * This interface represents the local container as it is seen by JADE kernel level 
  * services installed in the underlying Node
  * @author Giovanni Rimassa - Universita' di Parma
- * @version $Date$ $Revision$
+ * @version $Date: 2015-02-24 13:34:01 +0100 (ma., 24 feb. 2015) $ $Revision: 6740 $
  */
 
 public interface AgentContainer {

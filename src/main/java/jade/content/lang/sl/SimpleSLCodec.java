@@ -39,7 +39,7 @@ import java.util.Date;
 import jade.util.Logger;
 /**
  * MIDP implementation of the SLCodec. Actually the MIDP version of the SLCodec just extends SimpleSLCodec
- * @version $Date$ $Revision$
+ * @version $Date: 2013-02-25 11:10:22 +0100 (lu., 25 feb. 2013) $ $Revision: 6642 $
  **/
 public class SimpleSLCodec extends StringCodec {
 	private int indent = 0;

@@ -44,7 +44,7 @@ import jade.lang.acl.LEAPACLCodec;
  *
  * @author Jerome Picault - Motorola Labs
  * @author Nicolas Lhuillier - Motorola Labs
- * @version $Date$ $Revision$
+ * @version $Date: 2015-02-23 08:58:35 +0100 (lu., 23 feb. 2015) $ $Revision: 6739 $
  */
 public class IncomingEncodingFilter extends Filter {
 	

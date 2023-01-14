@@ -64,7 +64,7 @@ import jade.security.JADEPrincipal;
  
  
  @author Giovanni Rimassa - Universita' di Parma
- @version $Date$ $Revision$
+ @version $Date: 2013-01-07 13:03:08 +0100 (lu., 07 ene. 2013) $ $Revision: 6621 $
  
  */
 public class rma extends ToolAgent {

@@ -44,7 +44,7 @@ import java.awt.event.*;
 /*
 This class provide the help for the GUI of the DF
 @author Tiziana Trucco - CSELT S.p.A.
-@version $Date$ $ Revision: 1.3 $
+@version $Date: 2003-11-20 11:55:37 +0100 (ju., 20 nov. 2003) $ $ Revision: 1.3 $
 
  */
 

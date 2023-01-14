@@ -31,7 +31,7 @@ import javax.swing.Action;
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
    <Br>
    <a href="mailto:a_soracchi@libero.it"> Andrea Soracchi(e-mail) </a>
-   @version $Date$ $Revision$
+   @version $Date: 2002-12-13 14:34:24 +0100 (vi., 13 dic. 2002) $ $Revision: 3529 $
  */
 
  /**

@@ -32,7 +32,7 @@ import jade.util.Logger;
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
    <Br>
    <a href="mailto:a_soracchi@libero.it"> Andrea Soracchi(e-mail) </a>
-   @version $Date$ $Revision$
+   @version $Date: 2004-04-06 15:14:07 +0200 (ma., 06 abr. 2004) $ $Revision: 4971 $
  */
 
    /**

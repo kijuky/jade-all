@@ -45,7 +45,7 @@ import jade.core.AID;
 
 @author Tiziana Trucco - CSELT S.p.A
 @author alessandro Chiarotto - TILAB
-@version $Date$ $Revision$
+@version $Date: 2005-04-15 17:45:02 +0200 (vi., 15 abr. 2005) $ $Revision: 5669 $
 */
 public class DFAgentDscDlg extends JDialog implements ActionListener
 {

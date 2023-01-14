@@ -30,7 +30,7 @@ package jade.core;
   This class represents the Life-Cycle state of an agent.
 
   @author Giovanni Rimassa - Universita' di Parma
-  @version $Date$ $Revision$
+  @version $Date: 2015-09-09 14:01:52 +0200 (mi., 09 sep. 2015) $ $Revision: 6768 $
 */
 public class AgentState {
 

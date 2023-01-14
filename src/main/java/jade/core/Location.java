@@ -33,7 +33,7 @@ import jade.content.Concept;
   agent can migrate.
 
   @author Giovanni Rimassa - Universita` di Parma
-  @version $Date$ $Revision$
+  @version $Date: 2002-02-04 11:31:40 +0100 (lu., 04 feb. 2002) $ $Revision: 3043 $
 */
 public interface Location extends Serializable, Concept {
 

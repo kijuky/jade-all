@@ -62,7 +62,7 @@ import jade.domain.FIPAAgentManagement.Property;
    transport protocol.
 
    @author Giovanni Rimassa - Universita' di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2008-10-09 14:04:02 +0200 (ju., 09 oct. 2008) $ $Revision: 6051 $
  */
 public class MessageTransportProtocol implements MTP {
 

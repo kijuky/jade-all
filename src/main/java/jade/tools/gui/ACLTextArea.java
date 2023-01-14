@@ -59,7 +59,7 @@ import jade.tools.sl.SLFormatter;
  *
  * @author     Slava Pestov
  * @created    June 8, 2002
- * @version    $Id$
+ * @version    $Id: ACLTextArea.java 5581 2005-02-23 08:59:06Z caire $
  */
 public class ACLTextArea extends JComponent {
   /**

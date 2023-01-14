@@ -41,7 +41,7 @@ import java.util.Vector;
 
 /**
    @author Giovanni Rimassa - FRAMeTech s.r.l
-   @version $Date$ $Revision$
+   @version $Date: 2010-04-08 15:54:18 +0200 (ju., 08 abr. 2010) $ $Revision: 6298 $
  */
 // Notice that this interface (and the method getPlatformName)
 // are declared public just for the purpose of 

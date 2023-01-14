@@ -33,7 +33,7 @@ import jade.core.ContainerID;
    the platform.
 
    @author Giovanni Rimassa -  Universita' di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2018-03-19 11:25:13 +0100 (lu., 19 mar. 2018) $ $Revision: 6835 $
  */
 public class BornAgent implements Event {
 

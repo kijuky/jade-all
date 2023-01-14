@@ -55,7 +55,7 @@ import java.util.TimeZone;
  * </UL> 
  *
  * @author Fabio Bellifemine - CSELT
- * @version $Date$ $Revision$
+ * @version $Date: 2003-11-20 11:55:37 +0100 (ju., 20 nov. 2003) $ $Revision: 4572 $
  * Modified by:
  * @author Craig Sayers, HP Labs, Palo Alto, California
  */

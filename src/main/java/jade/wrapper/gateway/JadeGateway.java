@@ -41,7 +41,7 @@ import jade.wrapper.StaleProxyException;
  * </ul>
  * <b>NOT available in MIDP</b>
  * @author Fabio Bellifemine, Telecom Italia LAB
- * @version $Date$ $Revision$
+ * @version $Date: 2015-09-07 16:57:33 +0200 (lu., 07 sep. 2015) $ $Revision: 6765 $
  **/
 public class JadeGateway {
 	

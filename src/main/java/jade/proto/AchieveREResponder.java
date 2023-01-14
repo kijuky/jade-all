@@ -47,7 +47,7 @@ import jade.util.leap.Iterator;
  * @author Giovanni Caire - TILab
  * @author Fabio Bellifemine - TILab
  * @author Tiziana Trucco - TILab
- * @version $Date$ $Revision$
+ * @version $Date: 2006-05-25 15:29:42 +0200 (ju., 25 may. 2006) $ $Revision: 5884 $
  **/
 public class AchieveREResponder extends FSMBehaviour implements FIPANames.InteractionProtocol {
 	

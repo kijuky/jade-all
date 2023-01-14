@@ -44,7 +44,7 @@ import java.io.IOException;
  * (ACLMessage or Payload+Envelope)
  *
  * @author Jerome Picault - Motorola Labs
- * @version $Date$ $Revision$
+ * @version $Date: 2016-07-21 13:44:46 +0200 (ju., 21 jul. 2016) $ $Revision: 6805 $
  * 
  */
 public class GenericMessage implements Serializable {

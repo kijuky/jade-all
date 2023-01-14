@@ -30,7 +30,7 @@ import jade.content.Predicate;
 * 
 * @see jade.domain.FIPAAgentManagement.FIPAManagementOntology
 * @author Fabio Bellifemine - CSELT S.p.A.
-* @version $Date$ $Revision$
+* @version $Date: 2003-03-10 16:38:45 +0100 (lu., 10 mar. 2003) $ $Revision: 3775 $
 */
 
 public class MissingParameter extends RefuseException implements Predicate {
