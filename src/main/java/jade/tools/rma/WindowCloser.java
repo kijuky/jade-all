@@ -29,7 +29,7 @@ import java.awt.event.WindowEvent;
 
 /**
 @author Giovanni Rimassa - Universita` di Parma
-@version $Date$ $Revision$
+@version $Date: 2000-09-12 15:24:08 +0200 (ma., 12 sep. 2000) $ $Revision: 1857 $
 */
 
 /**

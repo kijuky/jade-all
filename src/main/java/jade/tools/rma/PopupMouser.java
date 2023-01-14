@@ -35,7 +35,7 @@ import javax.swing.tree.TreeSelectionModel;
 /**
    
    @author Francisco Regi, Andrea Soracchi - Universita' di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2003-12-23 14:55:15 +0100 (ma., 23 dic. 2003) $ $Revision: 4736 $
  */
 class PopupMouser extends MouseAdapter
 {

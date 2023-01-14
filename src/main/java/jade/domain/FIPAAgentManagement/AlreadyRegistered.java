@@ -27,7 +27,7 @@ import jade.content.Predicate;
 
 /**
 * @author Fabio Bellifemine - CSELT S.p.A.
-* @version $Date$ $Revision$
+* @version $Date: 2002-07-12 09:40:56 +0200 (vi., 12 jul. 2002) $ $Revision: 3245 $
 */
 
 public class AlreadyRegistered extends FailureException {

@@ -29,7 +29,7 @@ import jade.gui.AgentTree;
 /**
    
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2002-12-13 12:40:04 +0100 (vi., 13 dic. 2002) $ $Revision: 3524 $
  */
 
 	abstract class AgentAction extends RMAAction {

@@ -34,7 +34,7 @@ import jade.util.WrapperException;
   This exception is thrown when some agent container cannot be contacted.
 
   @author Giovanni Rimassa - Universita` di Parma
-  @version $Date$ $Revision$
+  @version $Date: 2003-11-18 14:23:42 +0100 (ma., 18 nov. 2003) $ $Revision: 4548 $
 */
 public class UnreachableException extends WrapperException {
 

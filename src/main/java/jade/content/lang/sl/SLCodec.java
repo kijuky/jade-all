@@ -55,7 +55,7 @@ import org.apache.commons.codec.binary.Base64;
  * value must be used in the constructor.
  * @author Fabio Bellifemine - TILAB 
  * @author Nicolas Lhuillier - Motorola (added support for byte[] primitive)
- * @version $Date$ $Revision$
+ * @version $Date: 2017-11-09 09:25:16 +0100 (ju., 09 nov. 2017) $ $Revision: 6832 $
  */
 /*#MIDP_INCLUDE_BEGIN
 public class SLCodec extends SimpleSLCodec {

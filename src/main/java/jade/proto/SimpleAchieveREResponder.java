@@ -53,7 +53,7 @@ import jade.util.leap.Iterator;
  * @see AchieveREInitiator
  * @see AchieveREResponder
  * @author Tiziana Trucco - TILab
- * @version $Date$ $Revision$
+ * @version $Date: 2013-05-21 11:40:42 +0200 (ma., 21 may. 2013) $ $Revision: 6673 $
  **/
 
 public class SimpleAchieveREResponder extends SimpleBehaviour implements FIPANames.InteractionProtocol {

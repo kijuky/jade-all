@@ -59,7 +59,7 @@ import jade.security.Credentials;
    at a later time.
    @author Tiziana Trucco - Tilab
    @author Giovanni Caire - Tilab
-   @version $Date$ $Revision$
+   @version $Date: 2008-08-19 12:27:27 +0200 (ma., 19 ago. 2008) $ $Revision: 6043 $
  */
 
 class AMSJadeAgentManagementBehaviour extends RequestManagementBehaviour{

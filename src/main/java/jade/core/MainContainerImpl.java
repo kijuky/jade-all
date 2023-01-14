@@ -68,7 +68,7 @@ import jade.util.Logger;
  @see Runtime#createMainContainer(Profile p);
  
  @author Giovanni Rimassa - Universita' di Parma
- @version $Date$ $Revision$
+ @version $Date: 2022-12-02 17:52:02 +0100 (vi., 02 dic. 2022) $ $Revision: 6870 $
  
  */
 public class MainContainerImpl implements MainContainer, AgentManager {
@@ -925,7 +925,7 @@ public class MainContainerImpl implements MainContainer, AgentManager {
 		allContainers = containers.names();
 		for(int i = 0; i < allContainers.length; i++) {
 			ContainerID targetID = allContainers[i];
-			if (targetID.getMain()) {
+			if (targetID.getMain().booleanValue()) {
 				if(!targetID.equals(localContainerID)) {
 					shutdownContainer(targetID, "Main Container", requesterPrincipal, requesterCredentials);
 					cnt++;

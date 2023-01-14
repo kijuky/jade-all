@@ -56,7 +56,7 @@ import jade.security.JADESecurityException;
    at a later time as for some actions in the JADEManagementOntology.
    @author Tiziana Trucco - Tilab
    @author Giovanni Caire - Tilab
-  @version $Date$ $Revision$
+  @version $Date: 2004-05-19 18:01:19 +0200 (mi., 19 may. 2004) $ $Revision: 5083 $
 */
 class AMSFipaAgentManagementBehaviour extends RequestManagementBehaviour{
 

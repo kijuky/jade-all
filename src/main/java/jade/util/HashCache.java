@@ -40,7 +40,7 @@ import jade.util.leap.LinkedList;
  * When an element is added and the cache is already full,the oldest element is deleted. 
  *
  * @author Alessandro Chiarotto, Fabio Bellifemine - TILAB S.p.A.
- * @version $Date$ $Revision$
+ * @version $Date: 2004-09-27 14:50:46 +0200 (lu., 27 sep. 2004) $ $Revision: 5378 $
 **/
 public class HashCache implements Map
 {

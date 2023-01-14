@@ -23,7 +23,7 @@ import jade.util.leap.*;
 
 /**
    @author Giovanni Caire - TILab S.p.A.
-   @version $Date$ $Revision$
+   @version $Date: 2005-04-15 18:38:51 +0200 (vi., 15 abr. 2005) $ $Revision: 5674 $
  */
 public class DataStore extends HashMap {
     public DataStore() {

@@ -67,7 +67,7 @@ to specify additional search constraints.
   @see jade.domain.AMSService
   
   @author Fabio Bellifemine (CSELT S.p.A.)
-  @version $Date$ $Revision$
+  @version $Date: 2003-11-24 14:47:00 +0100 (lu., 24 nov. 2003) $ $Revision: 4597 $
 */
 
 public class RequestFIPAServiceBehaviour extends SimpleAchieveREInitiator{

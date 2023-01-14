@@ -56,7 +56,7 @@ import jade.util.leap.Map;
  *
  * @author Jerome Picault - Motorola Labs
  * @author Nicolas Lhuillier - Motorola Labs
- * @version $Date$ $Revision$
+ * @version $Date: 2014-07-15 12:54:25 +0200 (ma., 15 jul. 2014) $ $Revision: 6715 $
  */
 public class OutgoingEncodingFilter extends Filter {
 	

@@ -42,7 +42,7 @@ import org.apache.commons.codec.binary.Base64;
  * the 8th bit ON cannot properly converted into a char.
  * @author Fabio Bellifemine - CSELT S.p.A.
  * @author Nicolas Lhuillier - Motorola
- * @version $Date$ $Revision$
+ * @version $Date: 2008-10-09 14:04:02 +0200 (ju., 09 oct. 2008) $ $Revision: 6051 $
  **/
 public class StringACLCodec implements ACLCodec {
   

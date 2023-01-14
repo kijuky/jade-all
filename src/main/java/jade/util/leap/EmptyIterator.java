@@ -28,7 +28,7 @@ import java.util.NoSuchElementException;
  * Singleton Iterator for an empty collection. 
  * The usage of the singleton-pattern for this simple object allows just 
  * to save some memory. 
- * @version $Date$ $Revision$
+ * @version $Date: 2003-11-20 17:04:51 +0100 (ju., 20 nov. 2003) $ $Revision: 4573 $
  * @author Fabio Bellifemine, TILAB
  */
 public class EmptyIterator implements Iterator {

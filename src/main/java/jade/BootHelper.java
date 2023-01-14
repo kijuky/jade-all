@@ -38,7 +38,7 @@ import jade.util.leap.ArrayList;
 /**
  * This class provides a number of methods that help in parsing
  * the command line. It is also used by the StartNewAgent class of the RMA.
- * @version $Date$ $Revision$
+ * @version $Date: 2010-04-08 15:54:18 +0200 (ju., 08 abr. 2010) $ $Revision: 6298 $
  **/
 public class BootHelper {
 

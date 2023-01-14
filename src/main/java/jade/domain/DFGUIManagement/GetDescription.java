@@ -31,7 +31,7 @@ import jade.content.AgentAction;
    This class represent the getDescription Action.
    It's used by the dfApplet in order to known its default description.
    @author Elisabetta Cortese -  TiLab S.p.A.
-   @version $Date$
+   @version $Date: 2003-08-26 11:15:34 +0200 (ma., 26 ago. 2003) $
 */
 
 

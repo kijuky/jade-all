@@ -28,7 +28,7 @@ import javax.swing.*;
 
 /**   
    @author Fabio Bellifemine - TILAB
-   @version $Date$ $Revision$
+   @version $Date: 2002-06-11 14:57:29 +0200 (ma., 11 jun. 2002) $ $Revision: 3218 $
  */
 class PwdDialog extends JPanel {
 

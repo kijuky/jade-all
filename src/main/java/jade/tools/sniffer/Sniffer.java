@@ -137,7 +137,7 @@ import java.io.*;
  * @author Robert Kessler University of Utah (preload configuration, don't scroll agent boxes)
  * @author Martin Griss HP Labs (display additional message information)
  * @author Dick Cowan HP Labs (property handling, display full agent name when mouse over)
- * @version $Date$ $Revision$
+ * @version $Date: 2010-06-11 15:32:31 +0200 (vi., 11 jun. 2010) $ $Revision: 6352 $
  *
  */
 public class Sniffer extends ToolAgent {

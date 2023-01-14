@@ -31,7 +31,7 @@ package jade.util;
   their nested exception.
 
   @author Giovanni Rimassa - Universita' di Parma
-  @version $Date$ $Revision$
+  @version $Date: 2012-11-29 09:31:49 +0100 (ju., 29 nov. 2012) $ $Revision: 6607 $
 
  */
 public abstract class WrapperException extends Exception {

@@ -34,7 +34,7 @@ import jade.gui.GuiProperties;
 /**
    
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2000-11-27 10:09:40 +0100 (lu., 27 nov. 2000) $ $Revision: 1973 $
  */
 abstract class RMAAction extends AbstractAction {
 

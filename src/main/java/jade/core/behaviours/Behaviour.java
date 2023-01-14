@@ -36,7 +36,7 @@ import jade.core.Agent;
  
  
  @author Giovanni Rimassa - Universita' di Parma
- @version $Date$ $Revision$
+ @version $Date: 2013-03-11 09:55:05 +0100 (lu., 11 mar. 2013) $ $Revision: 6645 $
  
  */
 public abstract class Behaviour implements Serializable {

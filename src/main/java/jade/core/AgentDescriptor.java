@@ -36,7 +36,7 @@ import jade.security.JADEPrincipal;
    Hold all information about an agent
    @author Giovanni Rimassa - Universita' di Parma
    @author Giovanni Caire - TILAB
-   @version $Date$ $Revision$
+   @version $Date: 2007-02-07 14:31:27 +0100 (mi., 07 feb. 2007) $ $Revision: 5929 $
  */
 
 public class AgentDescriptor {

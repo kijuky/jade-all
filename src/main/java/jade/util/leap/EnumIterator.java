@@ -29,7 +29,7 @@ import jade.util.Logger;
 /**
  * Implementation of an Iterator constructed by an
  * <code>Enumeration</code>.
- * @version $Date$ $Revision$
+ * @version $Date: 2004-12-02 15:39:36 +0100 (ju., 02 dic. 2004) $ $Revision: 5473 $
  * @author Fabio Bellifemine, TILAB
  */
 public class EnumIterator implements Iterator {

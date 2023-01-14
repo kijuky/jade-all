@@ -41,7 +41,7 @@ import jade.content.Concept;
  agent behaviour.
  
  @author Giovanni Rimassa - Universita' di Parma
- @version $Date$ $Revision$
+ @version $Date: 2006-10-25 18:45:54 +0200 (mi., 25 oct. 2006) $ $Revision: 5902 $
  
  */
 public class BehaviourID implements Concept {

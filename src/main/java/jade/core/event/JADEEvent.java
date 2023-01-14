@@ -34,7 +34,7 @@ import jade.core.ContainerID;
  * @author Giovanni Rimassa - Universita` di Parma
  * @author David I. Bell, Dick Cowan - Hewlett-Packard
  *
- * @version $Date$ $Revision$
+ * @version $Date: 2009-05-18 17:12:10 +0200 (lu., 18 may. 2009) $ $Revision: 6124 $
  */
 public class JADEEvent extends Event {
 

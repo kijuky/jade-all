@@ -35,7 +35,7 @@ import jade.gui.AgentTreeModel;
 /**
    
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2001-10-15 12:54:58 +0200 (lu., 15 oct. 2001) $ $Revision: 2790 $
  */
   class ResumeAction extends AgentAction {
 

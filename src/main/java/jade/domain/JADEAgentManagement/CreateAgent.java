@@ -41,7 +41,7 @@ import jade.security.Credentials;
   on a given container.
 
   @author Giovanni Rimassa -  Universita' di Parma
-  @version $Date$ $Revision$
+  @version $Date: 2004-04-28 11:04:38 +0200 (mi., 28 abr. 2004) $ $Revision: 4999 $
 */
 public class CreateAgent implements AgentAction {
 

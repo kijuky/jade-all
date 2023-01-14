@@ -36,7 +36,7 @@ import jade.core.behaviours.Behaviour;
 
 /**
  @author Giovanni Rimassa - Universita' di Parma
- @version $Date$ $Revision$
+ @version $Date: 2017-12-11 19:49:01 +0100 (lu., 11 dic. 2017) $ $Revision: 6834 $
  */
 
 /**************************************************************

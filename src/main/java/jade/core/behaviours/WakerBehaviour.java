@@ -47,7 +47,7 @@ import java.util.Date;
  * </ul>
  * 
  * @author Fabio Bellifemine - CSELT S.p.A.
- * @version $Date$ $Revision$
+ * @version $Date: 2009-04-20 11:58:28 +0200 (lu., 20 abr. 2009) $ $Revision: 6114 $
  */
 public abstract class WakerBehaviour extends SimpleBehaviour {
 	

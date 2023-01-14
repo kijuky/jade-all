@@ -28,7 +28,7 @@ import jade.gui.AgentTree;
 /**
 	 Refresh the APDescription of a remote platform.
    @author Tiziana Trucco - CSELT S.p.A.
-   @version $Date$ $Revision$
+   @version $Date: 2002-12-13 12:40:04 +0100 (vi., 13 dic. 2002) $ $Revision: 3524 $
  */
 class RefreshAPDescriptionAction extends PlatformAction {
 

@@ -61,7 +61,7 @@ import jade.security.Credentials;
  @author Giovanni Rimassa - Universita' di Parma
  @author Jerome Picault - Motorola Labs
  @author Giovanni Caire - TILAB
- @version $Date$ $Revision$
+ @version $Date: 2019-02-11 09:39:11 +0100 (lu., 11 feb. 2019) $ $Revision: 6843 $
 
  */
 class AgentContainerImpl implements AgentContainer, AgentToolkit {

@@ -42,7 +42,7 @@ import jade.domain.JADEAgentManagement.*;
 
 /**
 @author Giovanni Rimassa - Universita` di Parma
-@version $Date$ $Revision$
+@version $Date: 2003-03-10 17:29:48 +0100 (lu., 10 mar. 2003) $ $Revision: 3777 $
 */
 
 /**

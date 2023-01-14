@@ -36,7 +36,7 @@ import jade.domain.introspection.Event;
    agent behaviour within the platform.
 
    @author Giovanni Rimassa -  Universita' di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2008-10-09 14:04:02 +0200 (ju., 09 oct. 2008) $ $Revision: 6051 $
 */
 
 public class ChangedBehaviourState implements Event {

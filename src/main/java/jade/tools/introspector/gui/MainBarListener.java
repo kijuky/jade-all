@@ -36,7 +36,7 @@ import jade.util.Logger;
    This class listens to the events fired by the main menu bar.
 
    @author Andrea Squeri,Corti Denis,Ballestracci Paolo -  Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2004-07-19 17:54:06 +0200 (lu., 19 jul. 2004) $ $Revision: 5217 $
 */
 public class MainBarListener implements ActionListener{
   private MainWindow mainWnd;

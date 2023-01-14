@@ -74,7 +74,7 @@ import jade.domain.FIPAAgentManagement.Envelope;
  * These method are not strictly 
  * FIPA compliant so their usage is not encouraged.
  * @author Fabio Bellifemine - CSELT
- * @version $Date$ $Revision$
+ * @version $Date: 2022-12-02 17:52:02 +0100 (vi., 02 dic. 2022) $ $Revision: 6870 $
  * @see <a href=http://www.fipa.org/specs/fipa00061/XC00061D.html>FIPA Spec</a>
  */
 //#MIDP_EXCLUDE_BEGIN 
@@ -1018,9 +1018,15 @@ public class ACLMessage implements Serializable {
 	public String toString(){
 		return StringACLCodec.toString(this);
 	}
+	//#MIDP_EXCLUDE_END
 	
 	public String shortToString() {
+		//#MIDP_EXCLUDE_BEGIN
 		StringBuilder sb = new StringBuilder("(");
+		//#MIDP_EXCLUDE_END
+		/*#MIDP_INCLUDE_BEGIN
+		 StringBuffer sb = new StringBuffer("(");
+		 #MIDP_INCLUDE_END*/
 		sb.append(ACLMessage.getPerformative(getPerformative()));
 		sb.append(" sender: ");
 		sb.append(source != null ? source.getName() : "NULL");
@@ -1035,7 +1041,6 @@ public class ACLMessage implements Serializable {
 		sb.append(" ...)");
 		return sb.toString();
 	}
-	//#MIDP_EXCLUDE_END
 	
 	/**
 	 Clone an <code>ACLMessage</code> object.

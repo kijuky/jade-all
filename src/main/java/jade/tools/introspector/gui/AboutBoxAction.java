@@ -46,7 +46,7 @@ import javax.swing.ImageIcon;
  * box appears providing informations about the authors and program version of the Introspector agent.
  * 
  * @author  Tiziana Trucco TiLab S.p.A.
- * @version $Date$ $Revision$
+ * @version $Date: 2005-04-15 17:45:02 +0200 (vi., 15 abr. 2005) $ $Revision: 5669 $
  */
 
 

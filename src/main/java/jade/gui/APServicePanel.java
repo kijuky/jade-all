@@ -38,7 +38,7 @@ import jade.domain.FIPAAgentManagement.Property;
 /**
 To show an <code>APService</code> object within a Swing dialog.
 @author Tiziana Trucco - CSELT S.p.A.
-@version $Date$ $Revision$
+@version $Date: 2010-04-15 11:26:09 +0200 (ju., 15 abr. 2010) $ $Revision: 6311 $
 */
 
 public class APServicePanel extends JPanel 

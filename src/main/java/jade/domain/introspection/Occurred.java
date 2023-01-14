@@ -33,7 +33,7 @@ import jade.content.Predicate;
   argument is a JADE introspection event.
 
   @author Giovanni Rimassa - Universita' di Parma
-  @version $Date$ $Revision$
+  @version $Date: 2005-02-16 18:18:28 +0100 (mi., 16 feb. 2005) $ $Revision: 5552 $
 */
 public class Occurred implements Predicate {
 

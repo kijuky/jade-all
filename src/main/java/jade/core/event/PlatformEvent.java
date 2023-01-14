@@ -33,7 +33,7 @@ import jade.core.ContainerID;
  * @author Giovanni Rimassa - Universita` di Parma
  * @author David I. Bell, Dick Cowan - Hewlett-Packard
  *
- * @version $Date$ $Revision$
+ * @version $Date: 2006-02-21 08:56:26 +0100 (ma., 21 feb. 2006) $ $Revision: 5860 $
  */
 public class PlatformEvent extends JADEEvent implements jade.wrapper.PlatformEvent {
 	

@@ -43,7 +43,7 @@ import javax.swing.border.*;
  * @author     Giovanni Rimassa - Universita` di Parma, Chris van Aart -
  *      Acklin
  * @created    May 19, 2002
- * @version    $Date$ $Revision$
+ * @version    $Date: 2010-04-15 11:26:09 +0200 (ju., 15 abr. 2010) $ $Revision: 6311 $
  */
 
 public class ACLTimeChooserDialog implements ActionListener {

@@ -96,7 +96,7 @@ import jade.gui.JadeLogoButton;
 * <li><b>Federate</b> (see above).
 *</ol>
 * @author Giovanni Caire - Tiziana Trucco - CSELT S.p.A.
-* @version $Date$ $Revision$
+* @version $Date: 2008-10-09 14:04:02 +0200 (ju., 09 oct. 2008) $ $Revision: 6051 $
 */
 
 public class DFGUI extends JFrame implements DFGUIInterface

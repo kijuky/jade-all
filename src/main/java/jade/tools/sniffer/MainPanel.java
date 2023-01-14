@@ -43,7 +43,7 @@ import System.Drawing.*;
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
    <Br>
    <a href="mailto:a_soracchi@libero.it"> Andrea Soracchi(e-mail) </a>
-   @version $Date$ $Revision$
+   @version $Date: 2005-11-03 10:14:43 +0100 (ju., 03 nov. 2005) $ $Revision: 5809 $
  */
 
   /**

@@ -38,7 +38,7 @@ import jade.content.AgentAction;
    a sniffer to start observing a set of agents in the platform.
 
    @author Giovanni Rimassa -  Universita' di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2003-11-24 14:47:00 +0100 (lu., 24 nov. 2003) $ $Revision: 4597 $
 */
 public class SniffOn implements AgentAction {
 

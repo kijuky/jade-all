@@ -32,7 +32,7 @@ import jade.core.AID;
    It used by the df applet to known the description used by the df to
    register itself with a parent.
    @author Elisabetta Cortese -  TiLab S.p.A.
-   @version $Date$
+   @version $Date: 2003-08-26 11:15:34 +0200 (ma., 26 ago. 2003) $
 */
 
 public class GetDescriptionUsed implements AgentAction{

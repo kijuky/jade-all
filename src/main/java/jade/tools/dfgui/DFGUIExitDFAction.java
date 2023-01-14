@@ -34,7 +34,7 @@ import jade.domain.DFGUIAdapter;
 
 /**
 @author Giovanni Caire - CSELT S.p.A
-@version $Date$ $Revision$
+@version $Date: 2004-04-06 11:39:40 +0200 (ma., 06 abr. 2004) $ $Revision: 4967 $
 */
 
 class DFGUIExitDFAction extends AbstractAction

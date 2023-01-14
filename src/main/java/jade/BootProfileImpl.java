@@ -53,7 +53,7 @@ import jade.core.Specifier;
  * a similar collection of keys which are used to access profile
  * properties.
  * @author Dick Cowan - HP Labs
- * @version $Date$ $Revision$
+ * @version $Date: 2011-03-21 14:10:30 +0100 (lu., 21 mar. 2011) $ $Revision: 6395 $
  */
 public class BootProfileImpl extends ProfileImpl {
 

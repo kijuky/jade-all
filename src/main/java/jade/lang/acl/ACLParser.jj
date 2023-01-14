@@ -65,7 +65,7 @@ import jade.core.AID;
 /**
 Javadoc documentation for the file
 @author Fabio Bellifemine - CSELT S.p.A
-@version $Date$ $Revision$
+@version $Date: 2005-04-15 17:50:12 +0200 (vi., 15 abr. 2005) $ $Revision: 5671 $
 */
 
 public class ACLParser {

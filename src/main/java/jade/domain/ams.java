@@ -77,7 +77,7 @@ import java.util.Date;
 
  @author Giovanni Rimassa - Universita' di Parma
  @author Giovanni Caire - TILAB
- @version $Date$ $Revision$
+ @version $Date: 2018-11-07 16:35:22 +0100 (mi., 07 nov. 2018) $ $Revision: 6840 $
  */
 public class ams extends Agent /*implements AgentManager.Listener*/ {
 	public static final String PERIODIC_LOG_DELAY = "jade_domain_ams_periodiclogdelay";

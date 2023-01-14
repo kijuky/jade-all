@@ -35,7 +35,7 @@ import System.Windows.Forms.MenuItem;
 /**
    Javadoc documentation for the file
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2005-04-15 17:45:02 +0200 (vi., 15 abr. 2005) $ $Revision: 5669 $
  */
 
 class NodeDescriptor 

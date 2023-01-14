@@ -51,7 +51,7 @@ import jade.core.sam.AverageMeasureProviderImpl;
  * @author  Elisabetta Cortese - TILAB
  * @author  Fabio Bellifemine - TILAB
  * @author  Jerome Picault - Motorola Labs
- * @version $Date$ $Revision$
+ * @version $Date: 2018-09-11 12:35:04 +0200 (ma., 11 sep. 2018) $ $Revision: 6837 $
  */
 class MessageManager {
 

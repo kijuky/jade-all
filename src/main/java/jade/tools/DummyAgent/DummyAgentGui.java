@@ -44,7 +44,7 @@ import jade.util.Logger;
 
 /**
 @author Giovanni Caire - CSELT S.p.A
-@version $Date$ $Revision$
+@version $Date: 2011-06-06 09:19:06 +0200 (lu., 06 jun. 2011) $ $Revision: 6415 $
 */
 class DummyAgentGui extends JFrame 
 {

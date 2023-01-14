@@ -40,7 +40,7 @@ import jade.gui.DFAgentDscDlg;
 import jade.gui.GuiEvent;
 /**
 @author Tiziana Trucco - CSELT S.p.A.
-@version $Date$ $Revision$
+@version $Date: 2000-11-08 15:54:37 +0100 (mi., 08 nov. 2000) $ $Revision: 1961 $
 */
 
 class DFGUISearchAction extends AbstractAction

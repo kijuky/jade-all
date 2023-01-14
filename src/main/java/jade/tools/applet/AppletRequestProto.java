@@ -44,7 +44,7 @@ import jade.content.lang.sl.SLCodec;
  * This class implements a request protocol that can be used by an applet
  * to comunicate with a proxy agent.
  * @author Tiziana Trucco - CSELT S.p.A.
- * @version $Date$  $
+ * @version $Date: 2004-07-19 17:54:06 +0200 (lu., 19 jul. 2004) $  $
  */
 
 abstract class AppletRequestProto

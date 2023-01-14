@@ -28,7 +28,7 @@ import jade.util.leap.Serializable;
 
 /**
  * @author Giovanni Caire - Telecom Italia Lab
- * @version $Date$ $Revision$
+ * @version $Date: 2005-06-13 19:10:41 +0200 (lu., 13 jun. 2005) $ $Revision: 5716 $
  */
 class BehaviourList extends LinkedList implements Serializable {
   	private int current = 0;

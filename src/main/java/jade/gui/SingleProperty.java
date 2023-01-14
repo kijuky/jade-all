@@ -29,7 +29,7 @@ package jade.gui;
 /**
 Type using to store key and  value  of a user defined property.
 @author Tiziana Trucco - CSELT S.p.A
-@version $Date$ $Revision$
+@version $Date: 2002-12-11 10:39:45 +0100 (mi., 11 dic. 2002) $ $Revision: 3515 $
 */
 
 class SingleProperty

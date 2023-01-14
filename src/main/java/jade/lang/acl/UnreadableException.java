@@ -29,7 +29,7 @@ package jade.lang.acl;
 * of an ACLMessage using Base64. 
 *
 * @author Tiziana Trucco - CSELT S.p.A.
-* @version $Date$ $Revision$
+* @version $Date: 2000-09-12 15:24:08 +0200 (ma., 12 sep. 2000) $ $Revision: 1857 $
 */
 
 public class UnreadableException extends Exception {

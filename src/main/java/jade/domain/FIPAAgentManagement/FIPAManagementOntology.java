@@ -35,7 +35,7 @@ import jade.content.schema.*;
    FIPA-Agent-Management-ontology is a singleton and is accessible through 
    the static method <code>getInstance()</code>
    @author Fabio Bellifemine - CSELT S.p.A.
-   @version $Date$ $Revision$
+   @version $Date: 2014-06-03 15:12:45 +0200 (ma., 03 jun. 2014) $ $Revision: 6713 $
  */
 public class FIPAManagementOntology  extends Ontology implements FIPAManagementVocabulary {
 

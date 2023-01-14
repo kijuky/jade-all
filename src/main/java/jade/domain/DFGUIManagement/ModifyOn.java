@@ -33,7 +33,7 @@ import jade.content.AgentAction;
    It used by the dfApplet to request the df to modify the
    description of an agent registered with another df
    @author Elisabetta Cortese -  TiLab S.p.A.
-   @version $Date$
+   @version $Date: 2002-07-12 09:53:36 +0200 (vi., 12 jul. 2002) $
 */
 
 public class ModifyOn implements AgentAction{

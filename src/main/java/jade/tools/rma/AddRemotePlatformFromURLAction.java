@@ -30,7 +30,7 @@ import jade.gui.StringDlg;
 /**
    
    @author Tiziana Trucco - CSELT S.p.A.
-   @version $Date$ $Revision$
+   @version $Date: 2004-04-06 12:56:07 +0200 (ma., 06 abr. 2004) $ $Revision: 4970 $
  */
 class AddRemotePlatformFromURLAction extends FixedAction
 {

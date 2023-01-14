@@ -34,7 +34,7 @@ import jade.content.AgentAction;
 
 
    @author Giovanni Rimassa -  Universita' di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2003-11-24 14:47:00 +0100 (lu., 24 nov. 2003) $ $Revision: 4597 $
 */
 public class InstallMTP implements AgentAction {
 

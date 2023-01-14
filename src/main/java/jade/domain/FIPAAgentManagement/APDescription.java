@@ -35,7 +35,7 @@ import jade.util.leap.ArrayList;
    @see jade.domain.FIPAAgentManagement.FIPAManagementOntology
    @author Giovanni Rimassa - Universita' di Parma
    @author Alessandro Chiarotto - TILAB
-   @version $Date$ $Revision$
+   @version $Date: 2003-11-24 14:47:00 +0100 (lu., 24 nov. 2003) $ $Revision: 4597 $
 */
 public class APDescription implements Concept {
 

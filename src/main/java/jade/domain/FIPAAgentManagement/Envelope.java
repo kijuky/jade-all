@@ -38,7 +38,7 @@ import jade.content.Concept;
  * This class models an envelope.
  * @see jade.domain.FIPAAgentManagement.FIPAManagementOntology
  * @author Fabio Bellifemine - CSELT S.p.A.
- * @version $Date$ $Revision$
+ * @version $Date: 2009-08-26 08:56:09 +0200 (mi., 26 ago. 2009) $ $Revision: 6183 $
  */
 public class Envelope implements Concept, jade.util.leap.Serializable {
 

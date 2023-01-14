@@ -33,7 +33,7 @@ import jade.core.AID;
    within the platform.
 
    @author Giovanni Rimassa -  Universita' di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2010-06-11 15:32:31 +0200 (vi., 11 jun. 2010) $ $Revision: 6352 $
  */
 public class PostedMessage implements Event {
 

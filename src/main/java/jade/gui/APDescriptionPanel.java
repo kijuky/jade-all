@@ -48,7 +48,7 @@ import java.awt.Component;
 /**
    This class permits to show the APDescription of a platform. 
    @author Tiziana Trucco - CSELT S.p.A
-   @version $Date$ $Revision$
+   @version $Date: 2010-04-15 11:26:09 +0200 (ju., 15 abr. 2010) $ $Revision: 6311 $
 **/
 public class APDescriptionPanel extends JPanel
 {

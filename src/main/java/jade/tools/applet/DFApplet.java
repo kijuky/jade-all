@@ -32,7 +32,7 @@ import java.applet.Applet;
  *
  * @see jade.applet.DFAppletCommunicator
  * @author Fabio Bellifemine - CSELT S.p.A
- * @version $Date$ $Revision$
+ * @version $Date: 2002-03-14 16:03:22 +0100 (ju., 14 mar. 2002) $ $Revision: 3093 $
  *
  */
  

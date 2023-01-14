@@ -34,7 +34,7 @@ import jade.content.*;
    the DF.
    @see jade.domain.FIPAAgentManagement.FIPAManagementOntology
    @author Fabio Bellifemine - CSELT S.p.A.
-   @version $Date$ $Revision$
+   @version $Date: 2008-03-18 14:37:09 +0100 (ma., 18 mar. 2008) $ $Revision: 6022 $
  */
 public class Modify implements AgentAction {
 

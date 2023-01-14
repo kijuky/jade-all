@@ -63,9 +63,9 @@ import jade.lang.acl.ACLMessage;
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
    <Br>
    <a href="mailto:a_soracchi@libero.it"> Andrea Soracchi(e-mail) </a>
-   @version $Date$ $Revision$
-   @version $Date$ Modified by RR Kessler and ML Griss
-   @version $Date$ Mofified by ML Griss - 3 line folding
+   @version $Date: 2010-03-22 14:34:52 +0100 (lu., 22 mar. 2010) $ $Revision: 6288 $
+   @version $Date: 2010-03-22 14:34:52 +0100 (lu., 22 mar. 2010) $ Modified by RR Kessler and ML Griss
+   @version $Date: 2010-03-22 14:34:52 +0100 (lu., 22 mar. 2010) $ Mofified by ML Griss - 3 line folding
  */
 
  /**

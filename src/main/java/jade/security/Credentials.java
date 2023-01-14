@@ -27,7 +27,7 @@ import java.io.IOException;
  * to get privileges to perform an action or access a service.
  * 
    @author Giosue Vitaglione - TILAB
-   @version $Date$ $Revision$
+   @version $Date: 2004-05-26 09:35:55 +0200 (mi., 26 may. 2004) $ $Revision: 5086 $
  */
 public interface Credentials extends jade.util.leap.Serializable {
   

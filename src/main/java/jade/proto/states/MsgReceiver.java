@@ -37,7 +37,7 @@ import jade.lang.acl.*;
  * If the timeout expires before any message arrives, the behaviour
  * terminates and put null into the datastore.
  * @author Tiziana Trucco - TILab
- * @version $Date$ $Revision$
+ * @version $Date: 2011-01-19 11:09:42 +0100 (mi., 19 ene. 2011) $ $Revision: 6386 $
  **/
 public class MsgReceiver extends SimpleBehaviour {
 

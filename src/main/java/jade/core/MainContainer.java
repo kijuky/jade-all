@@ -34,7 +34,7 @@ import jade.util.leap.List;
 
 /**
    @author Giovanni Rimassa - Universita' di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2006-02-21 08:56:26 +0100 (ma., 21 feb. 2006) $ $Revision: 5860 $
 */
 
 public interface MainContainer {

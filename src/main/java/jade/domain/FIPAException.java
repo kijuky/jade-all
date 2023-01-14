@@ -37,7 +37,7 @@ NotUnderstood,Failure,Refuse, as defined in
 constructors, one based on an ACLMessage, and the second based on its
 content, i.e. the exception message.
 @author Giovanni Rimassa - Universita' di Parma
-@version $Date$ $Revision$
+@version $Date: 2009-03-03 15:02:51 +0100 (ma., 03 mar. 2009) $ $Revision: 6097 $
  */
 
 public class FIPAException extends Exception implements Predicate {

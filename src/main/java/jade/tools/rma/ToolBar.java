@@ -35,7 +35,7 @@ import jade.gui.JadeLogoButton;
 /**
    
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2004-07-01 15:15:48 +0200 (ju., 01 jul. 2004) $ $Revision: 5176 $
  */
 final class ToolBar  extends JToolBar  implements ActionListener {
 

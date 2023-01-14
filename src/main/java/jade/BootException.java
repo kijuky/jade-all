@@ -31,7 +31,7 @@ This exception is thrown by the method <code>checkProperties</code>
 in class <A HREF="Boot.html"><code>Boot</code></A> 
 when an inconsistency of the configuration parameters is found.
 @author Tiziana Trucco - CSELT S.p.A.
-@version $Date$ $Revision$
+@version $Date: 2010-04-08 15:54:18 +0200 (ju., 08 abr. 2010) $ $Revision: 6298 $
 */
 
 public class BootException extends Exception {

@@ -37,7 +37,7 @@ package jade.gui;
    Button to start a web browser showing the JADE Home page.
    
    @author Tiziana Trucco - CSELT S.p.A.
-   @version $Date$ $Revision$
+   @version $Date: 2003-12-15 12:09:35 +0100 (lu., 15 dic. 2003) $ $Revision: 4664 $
 
  */
 

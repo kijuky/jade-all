@@ -28,7 +28,7 @@ import jade.gui.AgentTree;
 /**
    
    @author Giovanni Rimassa - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2002-12-13 12:40:04 +0100 (vi., 13 dic. 2002) $ $Revision: 3524 $
  */
 class InstallMTPAction extends ContainerAction {
 

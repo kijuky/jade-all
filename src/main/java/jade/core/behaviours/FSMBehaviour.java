@@ -60,7 +60,7 @@ import jade.core.Agent;
  @see jade.core.behaviours.ParallelBehaviour
  
  @author Giovanni Caire - CSELT
- @version $Date$ $Revision$
+ @version $Date: 2008-04-15 11:09:57 +0200 (ma., 15 abr. 2008) $ $Revision: 6029 $
  
  */
 public class FSMBehaviour extends SerialBehaviour {

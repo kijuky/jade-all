@@ -31,7 +31,7 @@ import jade.content.AgentAction;
 /**
    This class implements the DeregisterFrom action.
    @author Elisabetta Cortese -  TiLab S.p.A.
-   @version $Date$
+   @version $Date: 2003-08-26 11:15:34 +0200 (ma., 26 ago. 2003) $
 */
 
 public class DeregisterFrom implements AgentAction{

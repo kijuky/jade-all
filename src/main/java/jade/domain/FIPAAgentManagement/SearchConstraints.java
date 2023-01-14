@@ -31,7 +31,7 @@ import jade.content.Concept;
 * This class models a search constraint.
 * @see jade.domain.FIPAAgentManagement.FIPAManagementOntology
 * @author Fabio Bellifemine - CSELT S.p.A.
-* @version $Date$ $Revision$
+* @version $Date: 2013-06-16 12:43:57 +0200 (do., 16 jun. 2013) $ $Revision: 6677 $
 */
 public class SearchConstraints implements Concept {
 

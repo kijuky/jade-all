@@ -87,7 +87,7 @@ import jade.util.leap.Serializable;
  * @author Giovanni Caire - TILab
  * @author Fabio Bellifemine - TILab
  * @author Tiziana Trucco - TILab
- * @version $Date$ $Revision$
+ * @version $Date: 2005-12-01 14:09:42 +0100 (ju., 01 dic. 2005) $ $Revision: 5839 $
  **/
 public class AchieveREInitiator extends Initiator {
 	

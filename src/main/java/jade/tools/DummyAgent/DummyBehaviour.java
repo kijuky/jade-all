@@ -39,7 +39,7 @@ import jade.domain.FIPAAgentManagement.Envelope;
 
 /**
 @author Giovanni Caire - CSELT S.p.A
-@version $Date$ $Revision$
+@version $Date: 2007-04-05 12:23:17 +0200 (ju., 05 abr. 2007) $ $Revision: 5955 $
  */
 
 class DummyBehaviour extends CyclicBehaviour {

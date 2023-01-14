@@ -39,7 +39,7 @@ import jade.util.leap.Iterator;
  * @author Fabio Bellifemine - TILab
  * @author Giovanni Caire - TILab
  * @author Marco Monticone 
- * @version $Date$ $Revision$
+ * @version $Date: 2006-09-13 09:40:56 +0200 (mi., 13 sep. 2006) $ $Revision: 5897 $
  **/
 public class ReplySender extends OneShotBehaviour {
 	

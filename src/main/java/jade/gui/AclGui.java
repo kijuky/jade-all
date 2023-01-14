@@ -106,7 +106,7 @@ import jade.util.Logger;
  * </ul>
 
  @author Giovanni Caire - CSELT
- @version $Date$ $Revision$
+ @version $Date: 2010-07-14 18:59:27 +0200 (mi., 14 jul. 2010) $ $Revision: 6360 $
  @see jade.lang.acl.ACLMessage
 
  */

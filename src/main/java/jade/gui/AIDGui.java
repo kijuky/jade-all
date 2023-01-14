@@ -45,7 +45,7 @@ import jade.domain.FIPAAgentManagement.*;
  This class provide a gui to show an AID of an agent.
  @see jade.core.AID
  @author Tiziana Trucco - CSELT S.p.A.
- @version $Date$ $Revision$
+ @version $Date: 2010-07-14 18:59:27 +0200 (mi., 14 jul. 2010) $ $Revision: 6360 $
 
  */
 

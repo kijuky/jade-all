@@ -32,7 +32,7 @@ import jade.core.Agent;
 
 
    @author Giovanni Rimassa - Universita' di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2003-11-18 14:24:25 +0100 (ma., 18 nov. 2003) $ $Revision: 4550 $
 
  */
 public abstract class CyclicBehaviour extends SimpleBehaviour {

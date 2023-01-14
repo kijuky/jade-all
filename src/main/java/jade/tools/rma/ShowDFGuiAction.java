@@ -40,7 +40,7 @@ import jade.util.leap.ArrayList;
 /**
    
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2003-02-25 13:29:42 +0100 (ma., 25 feb. 2003) $ $Revision: 3687 $
  */
 class ShowDFGuiAction extends FixedAction
 {

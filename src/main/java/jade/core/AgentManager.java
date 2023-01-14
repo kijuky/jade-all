@@ -47,7 +47,7 @@ import jade.domain.FIPAAgentManagement.NotRegistered;
 
 /**
 @author Giovanni Rimassa - Universita' di Parma
-@version $Date$ $Revision$
+@version $Date: 2006-11-15 18:25:57 +0100 (mi., 15 nov. 2006) $ $Revision: 5909 $
  */
 
 /**

@@ -49,7 +49,7 @@ import jade.gui.TreeHelp;
  * @author Tiziana Trucco - CSELT S.p.A.
  * @author Dick Cowan - HP Labs
  * @author Dominic Greenwood - Whitestein Technologies AG
- * @version $Date$ $Revision$
+ * @version $Date: 2010-04-19 16:16:41 +0200 (lu., 19 abr. 2010) $ $Revision: 6320 $
  */
 public class BootGUI extends JDialog {
     static String EXTENSION = "conf";

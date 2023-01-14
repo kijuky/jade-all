@@ -49,7 +49,7 @@ import javax.swing.text.Document;
 
 /**
  * @author Francisco Regi, Andrea Soracchi - Universita` di Parma
- * @version $Date$ $Revision:
+ * @version $Date: 2010-01-28 12:11:59 +0100 (ju., 28 ene. 2010) $ $Revision:
  *          5206 $
  */
 

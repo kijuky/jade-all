@@ -56,7 +56,7 @@ import jade.util.ExtendedProperties;
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
    <Br>
    <a href="mailto:a_soracchi@libero.it"> Andrea Soracchi(e-mail) </a>
-   @version $Date$ $Revision$
+   @version $Date: 2010-04-19 16:16:41 +0200 (lu., 19 abr. 2010) $ $Revision: 6320 $
  */
 
  /**

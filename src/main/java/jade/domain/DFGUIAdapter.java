@@ -40,7 +40,7 @@ import jade.util.leap.List;
  * realized: the class jade.domain.df (used by the DF agent itself) and
  * the class jade.applet.DFAppletCommunicator (used by the DFApplet).
  * @author Fabio Bellifemine - CSELT - 25/8/1999
- * @version $Date$ $Revision$
+ * @version $Date: 2003-11-18 17:26:01 +0100 (ma., 18 nov. 2003) $ $Revision: 4564 $
  */
 
 public interface DFGUIAdapter {

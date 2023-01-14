@@ -30,7 +30,7 @@ import java.io.*;
 
 /**
 @author Giovanni Caire - CSELT S.p.A.
-@version $Date$ $Revision$
+@version $Date: 2000-09-15 16:55:33 +0200 (vi., 15 sep. 2000) $ $Revision: 1867 $
 */
 /**
  * This class encapsulates some informations used by the program

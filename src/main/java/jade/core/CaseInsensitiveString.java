@@ -32,7 +32,7 @@ import jade.util.leap.Serializable;
  * all the equality and comparision operations are performed in a case
  * insensitive fashion.
  * @author Giovanni Rimassa - Universita' di Parma
- * @version $Date$ $Revision$
+ * @version $Date: 2005-10-28 14:20:41 +0200 (vi., 28 oct. 2005) $ $Revision: 5806 $
  * 
  * Updated 1/06/2001 12:50 by Dmitri Toropov - Siemens AG
  */

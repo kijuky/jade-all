@@ -30,7 +30,7 @@ package jade.security;
  * It is also used as unique identifier for JADE principals.
  *
  * @author Giosue Vitaglione - Telecom Italia LAB
- * @version $Date$ $Revision$
+ * @version $Date: 2004-05-10 17:36:04 +0200 (lu., 10 may. 2004) $ $Revision: 5069 $
  */
 public interface SDSIName {
 	

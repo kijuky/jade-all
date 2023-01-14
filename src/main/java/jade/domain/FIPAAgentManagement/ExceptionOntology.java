@@ -38,7 +38,7 @@ import jade.content.schema.*;
    the static method <code>getInstance()</code>
    
    @author Giovanni Caire - CSELT S.p.A.
-   @version $Date$ $Revision$
+   @version $Date: 2003-02-20 11:54:12 +0100 (ju., 20 feb. 2003) $ $Revision: 3675 $
  */
 public class ExceptionOntology extends Ontology implements ExceptionVocabulary {
 

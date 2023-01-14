@@ -28,7 +28,7 @@ import jade.gui.AgentTree;
 /**
    Javadoc documentation for the file
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2001-05-17 15:17:15 +0200 (ju., 17 may. 2001) $ $Revision: 2257 $
  */
 
  /**

@@ -30,7 +30,7 @@ package jade.mtp;
    Abstract interface for Message Transport Protocols
 
    @author Giovanni Rimassa - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2001-10-05 15:36:54 +0200 (vi., 05 oct. 2001) $ $Revision: 2757 $
 
 */
 public interface MTP extends InChannel, OutChannel {

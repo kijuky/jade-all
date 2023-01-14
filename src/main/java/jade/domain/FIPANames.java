@@ -31,7 +31,7 @@ package jade.domain;
  * Content Languages, MTPs, ...), with one inner class implementing each
  * category.
  * @author Fabio Bellifemine - TILab
- * @version $Date$ $Revision$
+ * @version $Date: 2006-08-30 10:57:51 +0200 (mi., 30 ago. 2006) $ $Revision: 5893 $
  **/
 
 public interface FIPANames {

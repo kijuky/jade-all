@@ -37,7 +37,7 @@ import java.util.Vector;
 This class implements the JADE internal timing system. It should not
 be used by application developers.
 @author Giovanni Rimassa - Universita' di Parma
-@version $Date$ $Revision$
+@version $Date: 2014-06-03 15:12:45 +0200 (ma., 03 jun. 2014) $ $Revision: 6713 $
  */
 
 public class TimerDispatcher implements Runnable {

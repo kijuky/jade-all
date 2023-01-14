@@ -30,7 +30,7 @@ import jade.core.ContainerID;
    <code>jade-introspection</code> ontology.
 
    @author Giovanni Rimassa - Universita' di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2005-08-24 17:21:34 +0200 (mi., 24 ago. 2005) $ $Revision: 5758 $
  */
 public class AddedContainer implements Event {
 

@@ -61,7 +61,7 @@ the Agent thread to execute the method <code>onGuiEvent</code>.
 @see jade.core.Agent
 @see jade.gui.GuiEvent
 @author Giovanni Caire - CSELT S.p.A.
-@version $Date$ $Revision$
+@version $Date: 2005-04-15 17:45:02 +0200 (vi., 15 abr. 2005) $ $Revision: 5669 $
 */
 public abstract class GuiAgent extends Agent
 {

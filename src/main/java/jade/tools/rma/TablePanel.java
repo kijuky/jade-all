@@ -37,7 +37,7 @@ import jade.gui.GuiProperties;
 
    
    @author Francisco Regi, Andrea Soracchi - Universita` di Parma
-   @version $Date$ $Revision$
+   @version $Date: 2003-12-23 14:55:41 +0100 (ma., 23 dic. 2003) $ $Revision: 4737 $
  */
 class TablePanel extends JPanel {
 

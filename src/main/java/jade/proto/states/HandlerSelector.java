@@ -39,7 +39,7 @@ import jade.util.leap.HashMap;
  * must return the key to select one of the registered handlers.
  * The selected handler is finally scheduled for execution.
  * @author Giovanni Caire - TILab Torino
- * @version $Date$ $Revision$
+ * @version $Date: 2005-09-16 15:54:46 +0200 (vi., 16 sep. 2005) $ $Revision: 5780 $
  **/
 public abstract class HandlerSelector extends FSMBehaviour {
 	private Map handlers = new HashMap();

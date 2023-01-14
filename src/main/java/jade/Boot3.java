@@ -52,7 +52,7 @@ import jade.util.PropertiesException;
  * Boots <B><em>JADE</em></b> system, parsing command line arguments in the old (3.x) style.
  * @author Giovanni Rimassa - Universita' di Parma
  * @author Dick Cowan - HP Labs
- * @version $Date$ $Revision$
+ * @version $Date: 2011-06-28 08:34:54 +0200 (ma., 28 jun. 2011) $ $Revision: 6419 $
  */
 public class Boot3 {
 
