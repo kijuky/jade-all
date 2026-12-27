@@ -1,0 +1,56 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "timezone": "Asia/Tokyo",
+  "minimumReleaseAge": "7 days",
+  "customManagers": [
+    {
+      "description": "sbt の版は project/build.properties と .tool-versions の 2 か所にあるので、同じ依存として読みます",
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)project/build\\.properties$/"],
+      "matchStrings": ["sbt\\.version\\s*=\\s*(?<currentValue>\\S+)"],
+      "depNameTemplate": "org.scala-sbt:sbt",
+      "datasourceTemplate": "maven"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)\\.tool-versions$/"],
+      "matchStrings": ["(?:^|\\n)sbt (?<currentValue>\\S+)"],
+      "depNameTemplate": "org.scala-sbt:sbt",
+      "datasourceTemplate": "maven"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "実行時の ORB と、生成に使う idlj の版をそろえて更新する",
+      "matchPackageNames": ["org.glassfish.corba:**"],
+      "groupName": "glassfish-corba"
+    },
+    {
+      "description": "sbt の版は上の customManagers で読むので、ほかの manager では読みません",
+      "matchManagers": ["sbt"],
+      "matchFileNames": ["**/project/build.properties"],
+      "enabled": false
+    },
+    {
+      "matchManagers": ["asdf"],
+      "matchDepNames": ["sbt"],
+      "enabled": false
+    },
+    {
+      "description": "sbt 2 のプラグインは、名前に sbt と Scala の版が付きます",
+      "matchManagers": ["sbt"],
+      "matchDepTypes": ["plugin"],
+      "overrideDatasource": "maven",
+      "overridePackageName": "{{depName}}_sbt2_3"
+    },
+    {
+      "description": "同じワークフローの近い行を別々の PR が触ると衝突するので、action はまとめます",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
+    }
+  ]
+}
