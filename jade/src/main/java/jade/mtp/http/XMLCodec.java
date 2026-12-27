@@ -40,6 +40,7 @@ Boston, MA  02111-1307, USA.
  * @version 1.0
  */
 
+// Modified on 2026-12-27 from the original JADE 4.6.0 source: create the XML parser through JAXP so that it works on Java 25.
 
 package jade.mtp.http;
 
@@ -56,6 +57,7 @@ import jade.core.AID;
 import jade.util.Logger;
 
 //#DOTNET_EXCLUDE_BEGIN
+import javax.xml.parsers.SAXParserFactory;
 import org.xml.sax.*;
 import org.xml.sax.helpers.DefaultHandler;
 //#DOTNET_EXCLUDE_END
@@ -152,13 +154,30 @@ public class XMLCodec extends DefaultHandler
 	 */
   public XMLCodec(String parserClass) throws MTPException {
     try{ 
-			parser = (XMLReader)Class.forName(parserClass).newInstance();
+			parser = createParser(parserClass);
 			parser.setContentHandler(this);
 			parser.setErrorHandler(this);
 		}
     catch(Exception e) {
 			throw new MTPException(e.toString());
 		}
+	}
+
+	private static XMLReader createParser(String parserClass) throws Exception {
+		XMLReader reader;
+		if (parserClass.startsWith("com.sun.org.apache.xerces.internal.")) {
+			// The JDK built-in parser is not accessible by its class name since Java 9
+			SAXParserFactory factory = SAXParserFactory.newInstance();
+			factory.setNamespaceAware(true);
+			reader = factory.newSAXParser().getXMLReader();
+			// Envelopes come from the network: do not resolve external entities
+			reader.setFeature("http://xml.org/sax/features/external-general-entities", false);
+			reader.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+		}
+		else {
+			reader = (XMLReader)Class.forName(parserClass).newInstance();
+		}
+		return reader;
 	}
 	//#DOTNET_EXCLUDE_END
 
