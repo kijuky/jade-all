@@ -21,6 +21,8 @@
  Boston, MA  02111-1307, USA.
  *****************************************************************/
 
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: applied the revision 6874 of the JADE SVN repository (version 4.6.1 of dpsframework/jade-platform), so that subclasses can override fetchClassFile().
+
 package jade.core.mobility;
 
 //#MIDP_EXCLUDE_FILE
