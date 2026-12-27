@@ -21,6 +21,8 @@ Free Software Foundation, Inc., 59 Temple Place - Suite 330,
 Boston, MA  02111-1307, USA.
 *****************************************************************/
 
+// Modified on 2026-12-27 from the original JADE 4.6.0 source: removed the applet support.
+
 package jade.domain;
 
 //#APIDOC_EXCLUDE_FILE
@@ -37,8 +39,8 @@ import jade.util.leap.List;
 /**
  * This interface must be implemented by a GUI that wants to interact
  * with the DF agent. Two implementations of this interface have been
- * realized: the class jade.domain.df (used by the DF agent itself) and
- * the class jade.applet.DFAppletCommunicator (used by the DFApplet).
+ * realized: the class jade.domain.df (used by the DF agent itself);
+ * the applet implementation has been removed.
  * @author Fabio Bellifemine - CSELT - 25/8/1999
  * @version $Date: 2003-11-18 17:26:01 +0100 (ma., 18 nov. 2003) $ $Revision: 4564 $
  */

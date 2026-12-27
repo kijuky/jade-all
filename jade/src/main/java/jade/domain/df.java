@@ -21,6 +21,8 @@
  Boston, MA  02111-1307, USA.
  *****************************************************************/
 
+// Modified on 2026-12-27 from the original JADE 4.6.0 source: removed the applet support.
+
 package jade.domain;
 
 //#MIDP_EXCLUDE_FILE
@@ -45,8 +47,6 @@ import jade.domain.FIPAAgentManagement.*;
 import jade.domain.FIPAAgentManagement.InternalError;
 import jade.domain.JADEAgentManagement.*;
 import jade.domain.KBManagement.*;
-import jade.domain.DFGUIManagement.*;
-import jade.domain.DFGUIManagement.GetDescription; // Explicitly imported to avoid conflict with FIPA management ontology
 //#PJAVA_EXCLUDE_BEGIN
 import jade.domain.introspection.AMSSubscriber;
 import jade.domain.introspection.Event;
@@ -487,7 +487,6 @@ public class df extends GuiAgent implements DFGUIAdapter {
 		getContentManager().registerLanguage(codec, FIPANames.ContentLanguage.FIPA_SL);	
 		getContentManager().registerOntology(FIPAManagementOntology.getInstance());
 		getContentManager().registerOntology(JADEManagementOntology.getInstance());
-		getContentManager().registerOntology(DFAppletOntology.getInstance());
 		
 		boolean disableValidation = getBooleanProperty(sDisableValidation, DISABLE_VALIDATION);
 		if (disableValidation) {
@@ -534,11 +533,6 @@ public class df extends GuiAgent implements DFGUIAdapter {
 		DFJadeAgentManagementBehaviour jadeRequestResponder = new DFJadeAgentManagementBehaviour(this, mt1);
 		addBehaviour(jadeRequestResponder);
 		
-		// Behaviour dealing with DFApplet management actions
-		mt1 = MessageTemplate.and(mt, MessageTemplate.MatchOntology(DFAppletOntology.getInstance().getName()));
-		DFAppletManagementBehaviour appletRequestResponder = new DFAppletManagementBehaviour(this, mt1);
-		addBehaviour(appletRequestResponder);
-
 		// Behaviour dealing with subscriptions
 		mt1 = MessageTemplate.and(
 				MessageTemplate.MatchOntology(FIPAManagementOntology.getInstance().getName()),
@@ -1112,169 +1106,6 @@ public class df extends GuiAgent implements DFGUIAdapter {
 			throw new FailureException("Gui_is_being_shown_already");
 		}
 	}
-	
-	//////////////////////////////////////////////////////////
-	// Methods serving the actions of the DF-Applet ontology
-	//////////////////////////////////////////////////////////
-	
-	/**
-	 Serve the GetParents action of the DF-Applet ontology
-	 Package scoped since it is called by DFAppletManagementBehaviour.
-	 */
-	List getParentsAction(GetParents action, AID requester) {
-		if(logger.isLoggable(Logger.CONFIG))
-			logger.log(Logger.CONFIG, "Agent "+getLocalName()+" - Agent "+requester+" requesting action GetParents.");
-		return parents;
-	}
-	
-	
-	/**
-	 Serve the GetDescription action of the DF-Applet ontology
-	 Package scoped since it is called by DFAppletManagementBehaviour.
-	 */
-	List getDescriptionAction(GetDescription action, AID requester) {
-		if(logger.isLoggable(Logger.CONFIG))
-			logger.log(Logger.CONFIG, "Agent "+getLocalName()+" - Agent "+requester+" requesting action GetDescription.");
-		// FIXME: This embeds the description into a list since the Applet still expects a List
-		List tmp = new ArrayList();
-		tmp.add(getDescriptionOfThisDF());
-		return tmp;
-	}
-	
-	/**
-	 Serve the GetDescriptionUsed action of the DF-Applet ontology
-	 Package scoped since it is called by DFAppletManagementBehaviour.
-	 */
-	List getDescriptionUsedAction(GetDescriptionUsed action, AID requester) {
-		AID parent = action.getParentDF();
-		if(logger.isLoggable(Logger.CONFIG))
-			logger.log(Logger.CONFIG, "Agent "+getLocalName()+" - Agent "+requester+" requesting action GetDescriptionUsed to federate with "+parent.getName());
-		// FIXME: This embeds the description into a list since the Applet still expects a List
-		List tmp = new ArrayList();
-		tmp.add(getDescriptionOfThisDF(parent));
-		return tmp;
-	}
-	
-	/**
-	 Serve the Federate action of the DF-Applet ontology
-	 Package scoped since it is called by DFAppletManagementBehaviour.
-	 */
-	void federateAction(final Federate action, AID requester) {
-		AID remoteDF = action.getDf();
-		if(logger.isLoggable(Logger.CONFIG))
-			logger.log(Logger.CONFIG, "Agent "+getLocalName()+" - Agent "+requester+" requesting action Federate with DF "+remoteDF.getName());
-		Register r = new Register();
-		DFAgentDescription tmp = action.getDescription();
-		final DFAgentDescription dfd = (tmp != null ? tmp : getDescriptionOfThisDF());
-		r.setDescription(dfd);
-		Behaviour b = new RemoteDFRequester(remoteDF, r) {
-			public int onEnd() {
-				Object result = getResult();
-				if (!(result instanceof InternalError)) {
-					addParent(getRemoteDF(), dfd);
-				}
-				sendPendingNotification(action, result);
-				return 0;
-			}
-		};
-		addBehaviour(b);
-	}
-	
-	/**
-	 Serve the RegisterWith action of the DF-Applet ontology
-	 Package scoped since it is called by DFAppletManagementBehaviour.
-	 */
-	void registerWithAction(final RegisterWith action, AID requester){
-		AID remoteDF = action.getDf();
-		if(logger.isLoggable(Logger.CONFIG))
-			logger.log(Logger.CONFIG, "Agent "+getLocalName()+" - Agent "+requester+" requesting action RegisterWith on DF "+remoteDF.getName());
-		Register r = new Register();
-		final DFAgentDescription dfd = action.getDescription();
-		r.setDescription(dfd);
-		Behaviour b = new RemoteDFRequester(remoteDF, r) {
-			public int onEnd() {
-				Object result = getResult();
-				if (!(result instanceof InternalError)) {
-					if(dfd.getName().equals(myAgent.getAID())) { 
-						// The registered agent is the DF itself --> This is a federation
-						addParent(getRemoteDF(), dfd);
-					}
-				}
-				sendPendingNotification(action, result);
-				return 0;
-			}
-		};
-		addBehaviour(b);
-	}
-	
-	/**
-	 Serve the DeregisterFrom action of the DF-Applet ontology
-	 Package scoped since it is called by DFAppletManagementBehaviour.
-	 */
-	void deregisterFromAction(final DeregisterFrom action, AID requester){
-		AID remoteDF = action.getDf();
-		if(logger.isLoggable(Logger.CONFIG))
-			logger.log(Logger.CONFIG, "Agent "+getLocalName()+" - Agent "+requester+" requesting action DeregisterFrom on DF "+remoteDF.getName());
-		Deregister d = new Deregister();
-		final DFAgentDescription dfd = action.getDescription();
-		d.setDescription(dfd);
-		Behaviour b = new RemoteDFRequester(remoteDF, d) {
-			public int onEnd() {
-				Object result = getResult();
-				if (!(result instanceof InternalError)) {
-					if(dfd.getName().equals(myAgent.getAID())) { 
-						// The deregistered agent is the DF itself --> Remove a federation
-						removeParent(getRemoteDF());
-					}
-				}
-				sendPendingNotification(action, result);
-				return 0;
-			}
-		};
-		addBehaviour(b);
-	}
-	
-	/**
-	 Serve the ModifyOn action of the DF-Applet ontology
-	 Package scoped since it is called by DFAppletManagementBehaviour.
-	 */
-	void modifyOnAction(final ModifyOn action, AID requester){
-		AID remoteDF = action.getDf();
-		if(logger.isLoggable(Logger.CONFIG))
-			logger.log(Logger.CONFIG, "Agent "+getLocalName()+" - Agent "+requester+" requesting action ModifyOn on DF "+remoteDF.getName());
-		Modify m = new Modify();
-		m.setDescription(action.getDescription());
-		Behaviour b = new RemoteDFRequester(remoteDF, m) {
-			public int onEnd() {
-				sendPendingNotification(action, getResult());
-				return 0;
-			}
-		};
-		addBehaviour(b);
-	}
-	
-	/**
-	 Serve the SearchOn action of the DF-Applet ontology
-	 Package scoped since it is called by DFAppletManagementBehaviour.
-	 */
-	void searchOnAction(final SearchOn action, AID requester){
-		AID remoteDF = action.getDf();
-		if(logger.isLoggable(Logger.CONFIG))
-			logger.log(Logger.CONFIG, "Agent "+getLocalName()+" - Agent "+requester+" requesting action SearchOn on DF "+remoteDF.getName());
-		Search s = new Search();
-		s.setDescription(action.getDescription());
-		s.setConstraints(action.getConstraints());
-		Behaviour b = new RemoteDFRequester(remoteDF, s) {
-			public int onEnd() {
-				sendPendingNotification(action, getResult());
-				return 0;
-			}
-		};
-		addBehaviour(b);
-	}
-	
-	
-	//#APIDOC_EXCLUDE_BEGIN
 	
 	///////////////////////////////////////////////////////////
 	// GUI Management: DFGUIAdapter interface implementation
