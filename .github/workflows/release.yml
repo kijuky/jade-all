@@ -12,26 +12,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: タグから版を取り出す
+        with:
+          fetch-depth: 0 # バージョンをタグから決めるため
+      - name: タグの形式を確かめる
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::タグは v1.0.0 の形式にしてください: $GITHUB_REF_NAME"
+          if ! [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::タグは v2.0.0 の形式にしてください: $GITHUB_REF_NAME"
             exit 1
           fi
-          echo "VERSION=$version" >> "$GITHUB_ENV"
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: zulu
-          java-version: "8"
-          server-id: central
-          server-username-env-var: CENTRAL_USERNAME
-          server-password-env-var: CENTRAL_PASSWORD
-          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
-          gpg-passphrase-env-var: GPG_PASSPHRASE
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       - name: Central に公開する
-        run: mvn --batch-mode --no-transfer-progress -Prelease -Drevision="$VERSION" deploy
+        # sbt-ci-release は、base64 にした鍵を PGP_SECRET から読みます
+        run: |
+          PGP_SECRET="$(printf '%s\n' "$GPG_PRIVATE_KEY" | base64 -w0)"
+          export PGP_SECRET
+          sbt --server --batch ci-release
         env:
-          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
-          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
-          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          PGP_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          SONATYPE_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          SONATYPE_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}

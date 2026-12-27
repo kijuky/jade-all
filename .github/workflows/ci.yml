@@ -8,14 +8,37 @@ on:
 permissions:
   contents: read
 
+# 同じ PR に次の push があったら、古い実行は取り消します。main の実行は最後まで動かします
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  # コンパイルできるかと、公開する成果物をローカルに公開できるかの確認
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
-          distribution: zulu
-          java-version: "8"
-          cache: maven
-      - run: mvn --batch-mode --no-transfer-progress verify
+          fetch-depth: 0 # バージョンをタグから決めるため
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - run: sbt --server --batch publishLocal
+      - name: 公開する jar のライセンスが、POM のとおりか確かめる
+        run: |
+          check() {
+            jars=$(find target/out/jvm -path "*/$1/*.jar" ! -name '*-tests.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar')
+            test -n "$jars" || exit 1
+            for jar in $jars; do
+              echo "$jar: $2"
+              unzip -p "$jar" META-INF/LICENSE | grep -m1 . | grep "$2" > /dev/null || exit 1
+            done
+          }
+          check jade-4.6.1 'GNU LESSER'
+
+  # 整形されていなければ失敗する
+  scalafmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - run: sbt --server --batch scalafmtCheckAll scalafmtSbtCheck

@@ -2,29 +2,30 @@
 
 [JADE](https://jade.tilab.com/) (Java Agent DEvelopment Framework) 4.6.1 を Maven Central から使えるようにする、**非公式**の配布です。Telecom Italia とは関係がありません。
 
-```xml
-<dependency>
-  <groupId>io.github.kijuky</groupId>
-  <artifactId>jade-4.6.1</artifactId>
-  <version>...</version>
-</dependency>
+```scala
+libraryDependencies += "io.github.kijuky" % "jade-4.6.1" % "<version>"
 ```
 
-artifactId は元の JADE のバージョン、version はこの配布のバージョンです。
+artifactId は元の JADE のバージョン、version はこの配布のバージョンです。`jade-4.6.0` から移るときは、`jade-4.6.0` への依存を外してください。別の名前なので、両方を入れると、同じクラスの入った jar が 2 つ並びます。
 
-## 由来
+| バージョン | artifactId | 必要な Java | 内容 |
+|---|---|---|---|
+| 2.1.0 以降 | `jade-4.6.1` | 25 以降 | JDK 25 向けのリリースビルドです |
+| 2.0.0 | `jade-4.6.0` | 25 以降 | JDK 25 向けのリリースビルドです |
+| 1.0.0 | `jade-4.6.0` | 8 以降 | 公式の 4.6.0 の jar と同じバイトコードになるように、Java 5 向けにビルドしたものです |
 
-- ソースは [dpsframework/jade-platform](https://github.com/dpsframework/jade-platform) の [`745bb82`](https://github.com/dpsframework/jade-platform/commit/745bb82) のものです。Java のソースは、変更の記録の行のほかは変更していません。
-- 同梱されていた `org/omg` などは外し、[GlassFish CORBA](https://github.com/eclipse-ee4j/orb) などへの依存にしています。
+## 開発
 
-## ビルド
+ツールのバージョンは [mise](https://mise.jdx.dev/) でそろえます。
 
-JDK 8 (CI は Zulu) でビルドします (`mvn verify`)。公式の jar に合わせて、Java 5 向けのクラスを作るためです。
-
-## リリース
-
-`v1.0.0` の形式のタグを push すると、GitHub Actions が署名して Central に公開します。**確認の操作はなく、公開したバージョンは取り消せません。**
+```shell
+mise install
+sbt package
+```
 
 ## ライセンス
 
-[GNU Lesser General Public License 2.1](LICENSE)
+| 対象 | ライセンス |
+|---|---|
+| `jade` | [GNU Lesser General Public License 2.1](jade/src/main/resources/META-INF/LICENSE) |
+| それ以外 | [Apache License 2.0](LICENSE) |
