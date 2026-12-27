@@ -1,57 +1,30 @@
-# JADE Multi-Agent Platform 4.6.0 
+# jade (unofficial)
 
-## Rev.6874 (11 de julio de 2023)
+[JADE](https://jade.tilab.com/) (Java Agent DEvelopment Framework) 4.6.1 を Maven Central から使えるようにする、**非公式**の配布です。Telecom Italia とは関係がありません。
 
-> Revision: 6874
-  Author: scagliotti
-  Date: martes, 11 de julio de 2023 14:59:35
-  Message:
-  Retectored AgentMobilityService to permit overloading of fetchClassFile method
-
-----
-
-> Modified : /trunk/build.properties
-  Modified : /trunk/src/jade/core/mobility/AgentMobilityService.java
-  From     : https://jade.tilab.com/svn/jade/trunk
-  Changelog: https://jade.tilab.com/doc/ChangeLog
-  
-  
-
-**Fig. 1**: 
-
-![JADE-4.6.0-Revision-6874-OpenJDK-17](./images/logoJade.png)
-
-
-
-
-## 1. Build Process: `jade-4.6.0-6874.jar` with Maven
-
-- Once Maven is configured:
-
-```shell
-git clone https://github.com/dpsframework/p21-jade-fipa-4.6.0.git
-cd p21-jade-fipa-4.6.0
-
-mvn package
+```xml
+<dependency>
+  <groupId>io.github.kijuky</groupId>
+  <artifactId>jade-4.6.1</artifactId>
+  <version>...</version>
+</dependency>
 ```
 
-- Above `./target/` directory is:  `jade-4.6.0-6874.jar`
-The full version of the JADE Platform that can operate autonomously until the future revision of JADE.
+artifactId は元の JADE のバージョン、version はこの配布のバージョンです。
 
+## 由来
 
+- ソースは [dpsframework/jade-platform](https://github.com/dpsframework/jade-platform) の [`745bb82`](https://github.com/dpsframework/jade-platform/commit/745bb82) のものです。Java のソースは、変更の記録の行のほかは変更していません。
+- 同梱されていた `org/omg` などは外し、[GlassFish CORBA](https://github.com/eclipse-ee4j/orb) などへの依存にしています。
 
+## ビルド
 
+JDK 8 (CI は Zulu) でビルドします (`mvn verify`)。公式の jar に合わせて、Java 5 向けのクラスを作るためです。
 
-- **Check the result again with:**:
+## リリース
 
+`v1.0.0` の形式のタグを push すると、GitHub Actions が署名して Central に公開します。**確認の操作はなく、公開したバージョンは取り消せません。**
 
-```shell 
- cd target
- 
- java -jar jade-4.6.0-6874.jar -gui
-```
+## ライセンス
 
-
-
-
-
+[GNU Lesser General Public License 2.1](LICENSE)
