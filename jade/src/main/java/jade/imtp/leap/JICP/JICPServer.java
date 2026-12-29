@@ -32,6 +32,9 @@
  * Boston, MA  02111-1307, USA.
  * **************************************************************
  */
+
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: send the reply to CONNECT_MEDIATOR before the commands issued by the mediator.
+
 package jade.imtp.leap.JICP;
 
 //#MIDP_EXCLUDE_FILE
@@ -450,6 +453,9 @@ implements PDPContextManager.Listener, JICPMediatorManager
 				myLogger.log(Logger.FINEST,"CommandHandler started");
 			
 			byte type = (byte) 0;
+			//#J2ME_EXCLUDE_BEGIN
+			LockedConnection mediatorConnection = null;
+			//#J2ME_EXCLUDE_END
 			try {
 				do {
 					// Read the incoming JICPPacket
@@ -617,8 +623,10 @@ implements PDPContextManager.Listener, JICPMediatorManager
 							JICPMediator m = (JICPMediator) mediators.get(recipientID);
 							if (m != null) {
 								// Don't close the connection, but pass it to the proper 
-								// mediator. 
-								closeConnection = !m.handleIncomingConnection(c, pkt, addr, port);
+								// mediator. The mediator can immediately send commands from other threads
+								// --> Keep them waiting until we have sent the response
+								mediatorConnection = new LockedConnection(c);
+								closeConnection = !m.handleIncomingConnection(mediatorConnection, pkt, addr, port);
 								reply = new JICPPacket(JICPProtocol.RESPONSE_TYPE, JICPProtocol.DEFAULT_INFO, addr.getHostAddress().getBytes());
 							}
 							else {
@@ -647,6 +655,11 @@ implements PDPContextManager.Listener, JICPMediatorManager
 						//reply.writeTo(out);
 						c.writePacket(reply);
 					}
+					//#J2ME_EXCLUDE_BEGIN
+					if (mediatorConnection != null) {
+						mediatorConnection.unlock();
+					}
+					//#J2ME_EXCLUDE_END
 					status = RESPONSE_SENT;
 				} while (loop); 
 			} 
@@ -707,6 +720,12 @@ implements PDPContextManager.Listener, JICPMediatorManager
 					io.printStackTrace();
 				} 
 
+				//#J2ME_EXCLUDE_BEGIN
+				// Be sure no one remains blocked if we failed before sending the response
+				if (mediatorConnection != null) {
+					mediatorConnection.unlock();
+				}
+				//#J2ME_EXCLUDE_END
 				connectionHandlers.remove(this);
 
 				if(myLogger.isLoggable(Logger.FINEST))
@@ -716,6 +735,54 @@ implements PDPContextManager.Listener, JICPMediatorManager
 	} // END of inner class ConnectionHandler
 	
 	//#J2ME_EXCLUDE_BEGIN
+	/**
+	 Inner class LockedConnection.
+	 Forward all calls to the real connection, but keep the threads that try to write a packet waiting 
+	 until the connection is unlocked. The thread that created it (the owner) is never blocked. 
+	 See also NIOJICPConnectionWrapper
+	 */
+	private static class LockedConnection extends Connection {
+		private final Connection realConnection;
+		private Thread ownerThread = Thread.currentThread();
+		
+		private LockedConnection(Connection c) {
+			realConnection = c;
+		}
+		
+		private synchronized void unlock() {
+			ownerThread = null;
+			notifyAll();
+		}
+		
+		public JICPPacket readPacket() throws IOException {
+			return realConnection.readPacket();
+		}
+		
+		public int writePacket(JICPPacket pkt) throws IOException {
+			synchronized (this) {
+				while (ownerThread != null && ownerThread != Thread.currentThread()) {
+					try {
+						wait();
+					}
+					catch (InterruptedException ie) {
+						throw new InterruptedIOException("Interrupted while waiting on a locked connection");
+					}
+				}
+			}
+			return realConnection.writePacket(pkt);
+		}
+		
+		public void close() throws IOException {
+			// Be sure no one remains blocked waiting for a connection that no one will use anymore
+			unlock();
+			realConnection.close();
+		}
+		
+		public String getRemoteHost() throws Exception {
+			return realConnection.getRemoteHost();
+		}
+	} // END of inner class LockedConnection
+	
 	/**
 	 * Called by a Mediator to notify that it is no longer active
 	 */
