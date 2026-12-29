@@ -1,3 +1,5 @@
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: flush without holding the lock of the INP connection to avoid a deadlock.
+
 package jade.imtp.leap.nio;
 
 //#J2ME_EXCLUDE_FILE
@@ -466,6 +468,7 @@ public class NIOBEDispatcher implements NIOMediator, BEConnectionManager, Dispat
         private Object dispatchLock = new Object();
         private int inpCnt;
         private FrontEndStub myStub;
+        private final Object setConnectionLock = new Object();
 
         InputManager(int c, FrontEndStub s) {
             inpCnt = c;
@@ -476,16 +479,37 @@ public class NIOBEDispatcher implements NIOMediator, BEConnectionManager, Dispat
             return myStub;
         }
 
-        synchronized void setConnection(NIOJICPConnection c) {
-            // Reset the old connection
-            resetConnection();
+        void setConnection(final NIOJICPConnection c) {
+            // Serve one new connection at a time
+            synchronized (setConnectionLock) {
+                synchronized (this) {
+                    // Reset the old connection
+                    resetConnection();
 
-            // Set the new connection
-            myConnection = c;
-            connectionRefreshed = true;
-            waitingForFlush = myStub.flush();
-            //myContainer.notifyInputConnectionReady();
-            updateConnectedState();
+                    // Set the new connection
+                    myConnection = c;
+                    connectionRefreshed = true;
+                    // Refuse (and thus postpone) normal commands until the flush starts, so that
+                    // they do not overtake the commands postponed before them
+                    waitingForFlush = true;
+                    //myContainer.notifyInputConnectionReady();
+                    updateConnectedState();
+                }
+                // This waits for the threads that are dispatching, and they need the lock on this
+                // object to complete --> Do not hold it here
+                myStub.flushOnReconnection(new Runnable() {
+                    public void run() {
+                        notifyNothingToFlush(c);
+                    }
+                });
+            }
+        }
+
+        private synchronized void notifyNothingToFlush(NIOJICPConnection c) {
+            // If the connection was replaced in the meanwhile, wait for the flush over the new one
+            if (myConnection == c) {
+                waitingForFlush = false;
+            }
         }
 
         synchronized void resetConnection() {
@@ -531,6 +555,9 @@ public class NIOBEDispatcher implements NIOMediator, BEConnectionManager, Dispat
             synchronized (dispatchLock) {
                 dispatching = true;
                 try {
+                    // The connection may be replaced while dispatching --> Always read the response
+                    // from the connection the command was written to
+                    NIOJICPConnection inpConnection;
                     synchronized (this) {
                         if ((!active) || (myConnection == null) || (waitingForFlush && (!flush))) {
                             // If we are waiting for flushed packets and the current packet
@@ -541,6 +568,7 @@ public class NIOBEDispatcher implements NIOMediator, BEConnectionManager, Dispat
 
                         waitingForFlush = false;
                         connectionRefreshed = false;
+                        inpConnection = myConnection;
                     }
 
                     try {
@@ -557,10 +585,10 @@ public class NIOBEDispatcher implements NIOMediator, BEConnectionManager, Dispat
                         }
 
                         long start = System.currentTimeMillis();
-                        myConnection.writePacket(pkt);
+                        inpConnection.writePacket(pkt);
                         // Asynch-reply: JICPPacket reply = waitForReply(RESPONSE_TIMEOUT);
                         readStartTime = System.currentTimeMillis();
-                        JICPPacket reply = myConnection.readPacket();
+                        JICPPacket reply = inpConnection.readPacket();
                         readStartTime = -1;
                         checkTerminatedInfo(reply);
                         lastReceivedTime = System.currentTimeMillis();
@@ -580,10 +608,6 @@ public class NIOBEDispatcher implements NIOMediator, BEConnectionManager, Dispat
                             NIOBEDispatcher.this.shutdown();
                         }
                         return reply;
-                    } catch (NullPointerException npe) {
-                        // This can happen if a resetConnection() occurs just before
-                        // myConnection.writePacket()/readPacket() is called.
-                        throw new ICPException("Connection reset.");
                     } catch (IOException ioe) {
                         synchronized (this) {
                             if (myConnection != null && !connectionRefreshed) {

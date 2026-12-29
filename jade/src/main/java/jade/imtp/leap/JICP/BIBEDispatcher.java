@@ -21,6 +21,8 @@ Free Software Foundation, Inc., 59 Temple Place - Suite 330,
 Boston, MA  02111-1307, USA.
  *****************************************************************/
 
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: flush without holding the lock of the INP connection to avoid a deadlock.
+
 package jade.imtp.leap.JICP;
 
 //#J2ME_EXCLUDE_FILE
@@ -359,6 +361,8 @@ public class BIBEDispatcher extends Thread implements BEConnectionManager, Dispa
 				if(myLogger.isLoggable(Logger.WARNING))
 					myLogger.log(Logger.WARNING,myID+" - IOException IC["+status+"]"+ioe);
 
+				// The watch-dog must not reset the connection that replaces this one
+				inpHolder.stopWatchDog();
 				inpHolder.resetConnection(false);
 				throw new ICPDispatchException("Dispatching error.", ioe, inpCnt);
 			}
@@ -494,22 +498,44 @@ public class BIBEDispatcher extends Thread implements BEConnectionManager, Dispa
 		private boolean connectionRefreshed;
 		private boolean waitingForFlush = false;
 		private Thread watchDog = null;
+		private final Object setConnectionLock = new Object();
 
-		private synchronized void setConnection(Connection c) {
+		private void setConnection(final Connection c) {
 			if(myLogger.isLoggable(Logger.FINE))
 				myLogger.log(Logger.FINE,myID+" - New input connection.");
 
-			// Close the old connection
-			if (myConnection != null) {
-				close(myConnection);
+			// Serve one new connection at a time
+			synchronized (setConnectionLock) {
+				synchronized (this) {
+					// Close the old connection
+					if (myConnection != null) {
+						close(myConnection);
+					}
+					// Stop the WatchDog if any
+					stopWatchDog();
+					// Set the new connection
+					myConnection = c;
+					connectionRefreshed = true;
+					// Refuse (and thus postpone) normal commands until the flush starts, so that
+					// they do not overtake the commands postponed before them
+					waitingForFlush = true;
+				}
+				// This waits for the threads that are dispatching, and they need the lock on this
+				// object to complete --> Do not hold it here
+				myStub.flushOnReconnection(new Runnable() {
+					public void run() {
+						notifyNothingToFlush(c);
+					}
+				});
 			}
-			// Stop the WatchDog if any
-			stopWatchDog();
-			// Set the new connection
-			myConnection = c;
-			connectionRefreshed = true;
-			waitingForFlush = myStub.flush();
 			//myContainer.notifyInputConnectionReady();
+		}
+
+		private synchronized void notifyNothingToFlush(Connection c) {
+			// If the connection was replaced in the meanwhile, wait for the flush over the new one
+			if (myConnection == c) {
+				waitingForFlush = false;
+			}
 		}
 
 		private synchronized Connection getConnection(boolean flush) {
