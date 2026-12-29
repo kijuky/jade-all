@@ -20,6 +20,9 @@ License along with this library; if not, write to the
 Free Software Foundation, Inc., 59 Temple Place - Suite 330,
 Boston, MA  02111-1307, USA.
  *****************************************************************/
+
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: send the reply to CONNECT_MEDIATOR before the commands issued by the mediator.
+
 package jade.imtp.leap.nio;
 
 //#J2ME_EXCLUDE_FILE
@@ -950,6 +953,8 @@ public class BEManagementService extends BaseService {
 						mediator = getFromID(recipientID);
 
 						if (mediator != null && mediator.getID() != null) {
+							// Lock the connection to be sure nothing is written back until we have sent the response (see NIOJICPConnectionWrapper)
+							connection.lock();
 							configureBlocking(pkt, key);
 							closeConnection = !mediator.handleIncomingConnection(connection, pkt, address, port);
 							if (!closeConnection) {

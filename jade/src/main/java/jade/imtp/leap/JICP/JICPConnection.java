@@ -33,6 +33,8 @@
  * **************************************************************
  */
 
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: write one packet at a time.
+
 
 package jade.imtp.leap.JICP;
 
@@ -166,7 +168,7 @@ public class JICPConnection extends Connection {
 		}
 	}
 
-	public int writePacket(JICPPacket pkt) throws IOException {
+	public synchronized int writePacket(JICPPacket pkt) throws IOException {
 		if (sc != null) {
 			if (os == null) {
 				os = getOutputStream();
