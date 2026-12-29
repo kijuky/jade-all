@@ -9,11 +9,44 @@ val lgpl =
 
 // 出来上がる jar が動く Java のバージョンです。ビルドに使う JDK (.tool-versions) とは別の指定です
 val javaRelease = "25"
+val scala3Version = "3.10.1"
+
+// テストのユーティリティも使う依存です
+val withTests = "compile->compile;test->test"
+
+// Scala のサブプロジェクトで共通の設定です
+lazy val scala3Settings =
+  Seq(
+    scalaVersion := scala3Version,
+    scalacOptions ++= Seq(
+      "-java-output-version",
+      javaRelease,
+      "-no-indent",
+      "-old-syntax",
+      "-deprecation",
+      "-feature",
+      "-Werror",
+      "-Wunused:all"
+    ),
+    semanticdbEnabled := true,
+    libraryDependencies += "org.scalameta" %% "munit" % "1.3.7" % Test,
+    // JADE の Runtime は JVM に 1 つなので、テストは別の JVM で、スイートを 1 つずつ動かします
+    // 失敗したテストだけを表示します
+    Test / testOptions += Tests.Argument(TestFrameworks.MUnit, "--log=failure"),
+    Test / javaOptions ++= Seq(
+      "--sun-misc-unsafe-memory-access=allow"
+    ),
+    Test / fork := true,
+    Test / testForkedParallel := false
+  )
+
+// .scalafix.conf の EtaExpand と ReplacePlaceholder です
+ThisBuild / scalafixDependencies += "com.github.xuwei-k" %% "scalafix-rules" % "0.6.31"
 
 lazy val root =
   project
     .in(file("."))
-    .aggregate(jade)
+    .aggregate(jade, `jade-for-scala`)
     .settings(publish / skip := true)
 
 // JADE 本体です。取得元の Java のソースをビルドします
@@ -63,4 +96,15 @@ lazy val jade =
       // jade.core.VersionManager がこの節を読みます
       Compile / packageBin / packageOptions +=
         JadeManifest.of(jadeVersion, version.value)
+    )
+
+// JADE を Scala 3 らしく書くためのライブラリです
+lazy val `jade-for-scala` =
+  project
+    .in(file("jade-for-scala"))
+    .dependsOn(jade % withTests)
+    .settings(
+      scala3Settings,
+      name := "jade-for-scala",
+      description := "Idiomatic Scala 3 syntax for JADE (Java Agent DEvelopment Framework)."
     )

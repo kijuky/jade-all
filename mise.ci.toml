@@ -1,0 +1,6 @@
+# CI の検査に使うツール。MISE_ENV=ci のときだけ読むので、ビルドや公開のジョブは入れない
+# java と sbt は .tool-versions に書く
+[tools]
+"github:moznion/cccc" = "1.10.3"
+cloc = "2.12"
+"github:kucherenko/jscpd" = "5.4.3"
