@@ -21,6 +21,8 @@
  Boston, MA  02111-1307, USA.
  *****************************************************************/
 
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: made the access to the services and to their slices mutually exclusive, so that nodes can join at the same time.
+
 package jade.core;
 
 //#APIDOC_EXCLUDE_FILE
@@ -85,12 +87,12 @@ public class PlatformManagerImpl implements PlatformManager {
 			slices = new HashMap();
 		}
 
-		public void addSlice(String name, Service.Slice s, Node n, boolean childNode) {
+		public synchronized void addSlice(String name, Service.Slice s, Node n, boolean childNode) {
 			SliceEntry e = new SliceEntry(s, n, childNode);
 			slices.put(name, e);
 		}
 
-		public Service.Slice removeSlice(String name) {
+		public synchronized Service.Slice removeSlice(String name) {
 			SliceEntry e = (SliceEntry) slices.remove(name);
 			if (e == null) {
 				return null;
@@ -99,7 +101,7 @@ public class PlatformManagerImpl implements PlatformManager {
 			}
 		}
 
-		public Vector getSlices() {
+		public synchronized Vector getSlices() {
 			Iterator sliceEntries = slices.values().iterator();
 			Vector result = new Vector();
 
@@ -111,7 +113,7 @@ public class PlatformManagerImpl implements PlatformManager {
 			return result;
 		}
 
-		public Service.Slice getSlice(String name) {
+		public synchronized Service.Slice getSlice(String name) {
 			SliceEntry e = (SliceEntry) slices.get(name);
 			if (e == null) {
 				return null;
@@ -120,7 +122,7 @@ public class PlatformManagerImpl implements PlatformManager {
 			}
 		}
 
-		public Node[] getNodes() {
+		public synchronized Node[] getNodes() {
 			Object[] sliceEntries = slices.values().toArray();
 			Node[] result = new Node[sliceEntries.length];
 
@@ -132,7 +134,7 @@ public class PlatformManagerImpl implements PlatformManager {
 			return result;
 		}
 
-		public Node getNode(String name) {
+		public synchronized Node getNode(String name) {
 			SliceEntry e = (SliceEntry) slices.get(name);
 			if (e == null) {
 				return null;
@@ -339,7 +341,10 @@ public class PlatformManagerImpl implements PlatformManager {
 
 		// Remove all the slices corresponding to the removed node
 		// Avoid concurrent modification exception
-		Object[] allServiceKeys = services.keySet().toArray();
+		Object[] allServiceKeys = null;
+		synchronized (services) {
+			allServiceKeys = services.keySet().toArray();
+		}
 		for (int i = 0; i < allServiceKeys.length; i++) {
 			String serviceKey = (String) allServiceKeys[i];
 			localRemoveSlice(serviceKey, dsc.getName(), propagated);
@@ -410,15 +415,19 @@ public class PlatformManagerImpl implements PlatformManager {
 		Service service = serviceDsc.getService();
 
 		String serviceKey = service.getName();
-		ServiceEntry e = (ServiceEntry) services.get(serviceKey);
+		ServiceEntry e = null;
+		// More nodes can join at the same time (e.g. a BackEnd container while the Main Container is
+		// starting up). They must share the same entry
+		synchronized (services) {
+			e = (ServiceEntry) services.get(serviceKey);
+			if (e == null) {
+				if (myLogger.isLoggable(Logger.CONFIG)) {
+					myLogger.log(Logger.CONFIG, "Adding entry for service <" + serviceKey + ">");
+				}
 
-		if (e == null) {
-			if (myLogger.isLoggable(Logger.CONFIG)) {
-				myLogger.log(Logger.CONFIG, "Adding entry for service <" + serviceKey + ">");
+				e = new ServiceEntry(service);
+				services.put(serviceKey, e);
 			}
-
-			e = new ServiceEntry(service);
-			services.put(serviceKey, e);
 		}
 		if (myLogger.isLoggable(Logger.CONFIG)) {
 			myLogger.log(Logger.CONFIG, "Adding slice for service <" + serviceKey + "> on node <" + dsc.getName() + ">");
@@ -473,7 +482,7 @@ public class PlatformManagerImpl implements PlatformManager {
 	}
 
 	private void localRemoveSlice(String serviceKey, String sliceKey, boolean propagated) throws ServiceException {
-		ServiceEntry e = (ServiceEntry) services.get(serviceKey);
+		ServiceEntry e = getServiceEntry(serviceKey);
 
 		if (e != null) {
 			if (e.removeSlice(sliceKey) != null) {
@@ -715,7 +724,7 @@ public class PlatformManagerImpl implements PlatformManager {
 	// Service finding methods
 	////////////////////////////////
 	public Service.Slice findSlice(String serviceKey, String sliceKey) throws IMTPException, ServiceException {
-		ServiceEntry e = (ServiceEntry) services.get(serviceKey);
+		ServiceEntry e = getServiceEntry(serviceKey);
 
 		if (e == null) {
 			return null;
@@ -730,7 +739,7 @@ public class PlatformManagerImpl implements PlatformManager {
 	}
 
 	public Vector findAllSlices(String serviceKey) throws IMTPException, ServiceException {
-		ServiceEntry e = (ServiceEntry) services.get(serviceKey);
+		ServiceEntry e = getServiceEntry(serviceKey);
 		if (e == null) {
 			return null;
 		} else {
@@ -755,6 +764,12 @@ public class PlatformManagerImpl implements PlatformManager {
 	//////////////////////////////////
 	// Private methods
 	//////////////////////////////////
+	private ServiceEntry getServiceEntry(String serviceKey) {
+		synchronized (services) {
+			return (ServiceEntry) services.get(serviceKey);
+		}
+	}
+
 	private void issueNewNodeCommand(NodeDescriptor dsc) throws JADESecurityException {
 		GenericCommand gCmd = new GenericCommand(Service.NEW_NODE, null, null);
 		gCmd.addParam(dsc);
@@ -809,7 +824,10 @@ public class PlatformManagerImpl implements PlatformManager {
 		// Build the map of services for each node
 		Map nodeServices = new HashMap();
 		// Avoid concurrent modification exception
-		Object[] allServices = services.values().toArray();
+		Object[] allServices = null;
+		synchronized (services) {
+			allServices = services.values().toArray();
+		}
 		for (int j = 0; j < allServices.length; ++j) {
 			ServiceEntry e = (ServiceEntry) allServices[j];
 			Node[] serviceNodes = e.getNodes();
