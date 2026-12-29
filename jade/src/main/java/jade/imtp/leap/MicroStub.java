@@ -21,6 +21,8 @@
  Boston, MA  02111-1307, USA.
  *****************************************************************/
 
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: a command cut before its response is flushed first and with the same session ID, and added flushOnReconnection() for BIBEDispatcher.
+
 package jade.imtp.leap;
 
 import jade.core.IMTPException;
@@ -42,6 +44,8 @@ public class MicroStub {
 	protected Vector pendingCommands = new Vector();
 	private boolean flushing = false;
 	private Thread flushingThread;
+	// Not null if a new connection became available while flushing over the previous one
+	private Runnable reconnectionDuringFlush;
 	private Vector dispatchingThreads = new Vector();
 	protected Logger logger;
 	
@@ -124,7 +128,14 @@ public class MicroStub {
 			logger.log(Logger.FINE, Thread.currentThread().toString()+": Command "+c.getCode()+" postponed");
 		}
 		final PostponedCommand pc = new PostponedCommand(c, sessionId, icpe);
-		pendingCommands.addElement(pc);
+		if (sessionId != -1) {
+			// This command was sent before those refused in the meanwhile by other threads. It must be
+			// flushed before them. Otherwise the peer does not recognize it as duplicated
+			pendingCommands.insertElementAt(pc, 0);
+		}
+		else {
+			pendingCommands.addElement(pc);
+		}
 		if (timeout > 0) {
 			logger.log(Logger.INFO, Thread.currentThread().toString()+": Activating Timer for Command "+c.getCode());
 			pc.timer = TimerDispatcher.getTimerDispatcher().add(new Timer(System.currentTimeMillis()+timeout, new TimerListener() {
@@ -167,6 +178,14 @@ public class MicroStub {
 					// 2) Flush the buffer of pending commands
 					logger.log(Logger.INFO, "Start flushing");					
 					int flushedCnt = 0;
+					do {
+						flushedCnt += flushPendingCommands();
+					} while (!completeFlush());
+					logger.log(Logger.INFO,"Flushing thread terminated ("+flushedCnt+")");
+				}
+				
+				private int flushPendingCommands() {
+					int flushedCnt = 0;
 					PostponedCommand pc = null;
 					while ((pc = removeFirst()) != null) {
 						// Exceptions and return values of commands whose delivery
@@ -190,18 +209,18 @@ public class MicroStub {
 							logger.log(Logger.WARNING,"Exception in command asynchronous delivery. "+ex);
 							// We are disconnected again --> put the command back in the queue of postponed commands
 							// and stop flushing. If there was a Timer it is still there --> No need to do anything
-							if (ex instanceof ICPDispatchException) {
-								pc.sessionId = ((ICPDispatchException) ex).getSessionId();
+							// Note that executeRemotely() wraps the exception thrown by the Dispatcher
+							Throwable cause = (ex instanceof IMTPException ? ((IMTPException) ex).getNested() : ex);
+							if (cause instanceof ICPDispatchException) {
+								pc.sessionId = ((ICPDispatchException) cause).getSessionId();
 							}
 							pendingCommands.insertElementAt(pc, 0);
 							break;
 						}
 					}
 					
-					// 3) Unlock the buffer of pending commands
 					logger.log(Logger.FINE, "########## "+pendingCommands.size()+" pending commands after flush");
-					endFlush();
-					logger.log(Logger.INFO,"Flushing thread terminated ("+flushedCnt+")");
+					return flushedCnt;
 				}
 			};
 			return flushingThread;
@@ -209,6 +228,53 @@ public class MicroStub {
 		else {
 			// Flushing will not start --> no need to call endFlush()
 			return null;
+		}
+	}
+	
+	/**
+	   Flush the postponed commands over a connection that has just replaced the previous one.
+	   If a flush is already in progress, it goes on over the new connection.
+	   Since this method waits for the threads that are dispatching, the caller must not 
+	   hold any lock they need to complete.
+	   @param nothingToFlush Executed, before any new dispatch can start, when there are no 
+	   (more) commands to flush
+	 */
+	public void flushOnReconnection(Runnable nothingToFlush) {
+		synchronized (pendingCommands) {
+			while (!flushing && dispatchingThreads.size() > 0) {
+				try {
+					pendingCommands.wait();
+				}
+				catch (InterruptedException ie) {
+				}
+			}
+			if (flushing) {
+				reconnectionDuringFlush = nothingToFlush;
+			}
+			else if (!flush()) {
+				nothingToFlush.run();
+			}
+		}
+	}
+	
+	/**
+	   Unlock the buffer of pending commands unless there are commands to flush over a 
+	   connection that became available in the meanwhile
+	   @return false if the flush must go on
+	 */
+	private boolean completeFlush() {
+		synchronized (pendingCommands) {
+			Runnable nothingToFlush = reconnectionDuringFlush;
+			reconnectionDuringFlush = null;
+			if (nothingToFlush != null) {
+				if (!pendingCommands.isEmpty()) {
+					return false;
+				}
+				nothingToFlush.run();
+			}
+			// 3) Unlock the buffer of pending commands
+			endFlush();
+			return true;
 		}
 	}
 	
