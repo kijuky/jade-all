@@ -21,6 +21,7 @@
  Boston, MA  02111-1307, USA.
  *****************************************************************/
 
+// Modified on 2026-12-29 from the original JADE 4.6.0 source: added flush(Runnable) for BIFEDispatcher.
 // Modified on 2026-12-30 from the original JADE 4.6.0 source: a command cut before its response is flushed first and with the same session ID, and added flushOnReconnection() for BIBEDispatcher.
 
 package jade.imtp.leap;
@@ -165,6 +166,18 @@ public class MicroStub {
 		}
 		else {
 			return false;
+		}
+	}
+	
+	/**
+	   Flush the postponed commands. If there are none, run nothingToFlush before any
+	   new dispatch can start
+	 */
+	public void flush(Runnable nothingToFlush) {
+		synchronized (pendingCommands) {
+			if (!flush()) {
+				nothingToFlush.run();
+			}
 		}
 	}
 	

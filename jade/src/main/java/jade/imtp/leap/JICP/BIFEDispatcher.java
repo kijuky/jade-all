@@ -20,6 +20,9 @@ License along with this library; if not, write to the
 Free Software Foundation, Inc., 59 Temple Place - Suite 330,
 Boston, MA  02111-1307, USA.
  *****************************************************************/
+
+// Modified on 2026-12-28 from the original JADE 4.6.0 source: flush from another thread to avoid a deadlock.
+
 package jade.imtp.leap.JICP;
 
 import jade.core.MicroRuntime;
@@ -70,7 +73,7 @@ public class BIFEDispatcher implements FEConnectionManager, Dispatcher, TimerLis
     private ConnectionListener myConnectionListener;
     private boolean active = true;
     private boolean connectionDropped = false;
-    private boolean waitingForFlush = false;
+    private volatile boolean waitingForFlush = false;
     protected boolean refreshingInput = false;
     protected boolean refreshingOutput = false;
     private byte lastSid = 0x0f;
@@ -725,7 +728,20 @@ public class BIFEDispatcher implements FEConnectionManager, Dispatcher, TimerLis
         refreshingOutput = false;
         // The Output connection is available again -->
         // Activate postponed commands flushing
-        waitingForFlush = myStub.flush();
+        // flush() waits for the threads that are dispatching, and they wait for the
+        // monitor held here. Start it from another thread to avoid that deadlock
+        waitingForFlush = true;
+        new Thread() {
+            public void run() {
+                // The flag is cleared while no new dispatch can start. Do not take the monitor
+                // here: a thread holding it may be waiting for the stub
+                myStub.flush(new Runnable() {
+                    public void run() {
+                        waitingForFlush = false;
+                    }
+                });
+            }
+        }.start();
         if (myInputManager.isConnected() && myConnectionListener != null) {
             myConnectionListener.handleConnectionEvent(ConnectionListener.RECONNECTED, null);
         }
