@@ -21,6 +21,8 @@
  Boston, MA  02111-1307, USA.
  *****************************************************************/
 
+// Modified on 2026-12-28 from the original JADE 4.6.0 source: refuse a name already in use before touching the local agent table.
+
 package jade.core.management;
 
 import jade.core.HorizontalCommand;
@@ -917,6 +919,18 @@ public class AgentManagementService extends BaseService {
 			}
 		}
 		//#J2ME_EXCLUDE_END
+		
+		// Refuse a name already in use here before touching the local table. Otherwise,
+		// messages for the existing agent are delivered to the rejected instance and lost
+		// while the Main Container is being asked
+		Agent existing = myContainer.acquireLocalAgent(target);
+		if (existing != null) {
+			myContainer.releaseLocalAgent(target);
+			// The same instance is re-added to a recovered Main Container
+			if (existing != instance) {
+				throw new NameClashException("Name-clash " + target.getName() + " already exists");
+			}
+		}
 		
 		// Connect the new instance to the local container
 		Agent old = myContainer.addLocalAgent(target, instance);
