@@ -14,13 +14,49 @@ artifactId は元の JADE のバージョン、version はこの配布のバー�
 | 2.0.0 | `jade-4.6.0` | 25 以降 | JDK 25 向けのリリースビルドです |
 | 1.0.0 | `jade-4.6.0` | 8 以降 | 公式の 4.6.0 の jar と同じバイトコードになるように、Java 5 向けにビルドしたものです |
 
+## jade-for-scala
+
+JADE を Scala 3 らしく書くためのライブラリです。`jade-4.6.1` に依存します。
+
+```scala
+libraryDependencies += "io.github.kijuky" %% "jade-for-scala" % "<version>"
+```
+
+```scala
+import io.github.kijuky.jade.scaladsl.*
+
+import java.nio.file.Files
+
+val echoAgent = ScalaAgent {
+  register(Service("echo", self.getLocalName))
+  answer { case message @ Performative.Request(content) =>
+    message.reply(Performative.Inform, content)
+  }
+  // どれも受け付けないメッセージは、キューに溜まり続けます。ここでは捨てます
+  onUnhandled(_ => ())
+}
+
+val directory = Files.createTempDirectory("jade")
+val platform = Platform.start(port = 1099, directory = directory)
+platform.start("echo", echoAgent)
+```
+
+## モジュール
+
+どれも groupId は `io.github.kijuky` で、バージョンは同じです。JADE 本体のほかは Scala 3 のライブラリです。
+
+| モジュール | 内容 |
+|---|---|
+| `jade-4.6.1` | JADE 本体 |
+| `jade-for-scala` | JADE を Scala 3 らしく書くためのライブラリ |
+
 ## 開発
 
 ツールのバージョンは [mise](https://mise.jdx.dev/) でそろえます。
 
 ```shell
 mise install
-sbt package
+sbt test
 ```
 
 ## ライセンス
@@ -29,3 +65,5 @@ sbt package
 |---|---|
 | `jade` | [GNU Lesser General Public License 2.1](jade/src/main/resources/META-INF/LICENSE) |
 | それ以外 | [Apache License 2.0](LICENSE) |
+
+`jade-for-scala` は JADE を依存として使います。組み合わせて配るときは、JADE の LGPL の条件も満たしてください。
