@@ -176,3 +176,19 @@ lazy val `jade-on-pekko-iiop` =
   lgplModule("jade-on-pekko-iiop")
     .dependsOn(`jade-on-pekko` % withTests, `jade-iiop-common`)
     .settings(description := "FIPA IIOP message transport for jade-on-pekko.")
+
+// オリジナルの JADE や IIOP との通信を確かめる結合テストです。`sbt it/test` で動かします。
+// 別の JVM を起動して時間がかかるので、root には含めません
+lazy val it =
+  project
+    .in(file("it"))
+    .dependsOn(
+      `jade-for-scala` % withTests,
+      `jade-on-pekko` % withTests,
+      `jade-on-pekko-iiop` % withTests
+    )
+    .settings(
+      scala3Settings,
+      name := "jade-it",
+      publish / skip := true
+    )

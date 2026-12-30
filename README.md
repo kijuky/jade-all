@@ -61,6 +61,8 @@ mise install
 sbt test
 ```
 
+結合テストは `sbt it/test` で動かします。
+
 ## ライセンス
 
 | 対象 | ライセンス |
