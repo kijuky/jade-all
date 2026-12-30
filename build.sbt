@@ -14,6 +14,7 @@ val pekkoVersion = "2.0.0"
 val pekkoHttpVersion = "2.0.1"
 val parserCombinatorsVersion = "2.5.0"
 val scodecVersion = "2.3.3"
+val endiveVersion = "1.3.1"
 // Pekko が使う slf4j-api と同じバージョンにします
 val slf4jVersion = "2.0.20"
 
@@ -64,6 +65,9 @@ lazy val root =
     // 実行環境ごとのプラットフォームです
     .aggregate(`jade-on-pekko`, `jade-on-pekko-iiop`)
     .aggregate(`jade-on-zio`, `jade-on-zio-iiop`)
+    // WASM で書いたエージェントです
+    .aggregate(`jade-wasm-common`, `jade-wasm`)
+    .aggregate(`jade-on-pekko-wasm`, `jade-on-zio-wasm`)
     .settings(publish / skip := true)
 
 // JADE 本体です。取得元の Java のソースをビルドします
@@ -193,6 +197,39 @@ lazy val `jade-on-zio-iiop` =
     .dependsOn(`jade-on-zio` % withTests, `jade-iiop-common`)
     .settings(description := "FIPA IIOP message transport for jade-on-zio.")
 
+// WASM で書いたエージェントのプロトコル (https://github.com/kijuky/jade/wiki/WASM-エージェントの移動プロトコル) と、移動の手順です。どの実行環境の実装からも使います
+lazy val `jade-wasm-common` =
+  lgplModule("jade-wasm-common")
+    .dependsOn(`jade-common` % withTests)
+    .settings(
+      description := "Contract, sandbox and mobility protocol for WebAssembly agents shared by jade-wasm, jade-on-pekko-wasm and jade-on-zio-wasm.",
+      libraryDependencies += "run.endive" % "runtime" % endiveVersion
+    )
+
+// JADE に足す、WASM のエージェントです。JADE 本体は変えません
+lazy val `jade-wasm` =
+  lgplModule("jade-wasm")
+    .dependsOn(jade, `jade-wasm-common`)
+    .settings(
+      description := "WebAssembly agents that move between platforms, for JADE."
+    )
+
+// jade-on-pekko に足す、WASM のエージェントです
+lazy val `jade-on-pekko-wasm` =
+  lgplModule("jade-on-pekko-wasm")
+    .dependsOn(`jade-on-pekko`, `jade-wasm-common`)
+    .settings(
+      description := "WebAssembly agents that move between platforms, for jade-on-pekko."
+    )
+
+// jade-on-zio に足す、WASM のエージェントです
+lazy val `jade-on-zio-wasm` =
+  lgplModule("jade-on-zio-wasm")
+    .dependsOn(`jade-on-zio`, `jade-wasm-common`)
+    .settings(
+      description := "WebAssembly agents that move between platforms, for jade-on-zio."
+    )
+
 // オリジナルの JADE や IIOP との通信を確かめる結合テストです。`sbt it/test` で動かします。
 // 別の JVM を起動して時間がかかるので、root には含めません
 lazy val it =
@@ -203,7 +240,11 @@ lazy val it =
       `jade-on-pekko` % withTests,
       `jade-on-pekko-iiop` % withTests,
       `jade-on-zio` % withTests,
-      `jade-on-zio-iiop` % withTests
+      `jade-on-zio-iiop` % withTests,
+      `jade-wasm-common` % "test->test",
+      `jade-wasm`,
+      `jade-on-pekko-wasm`,
+      `jade-on-zio-wasm`
     )
     .settings(
       scala3Settings,
