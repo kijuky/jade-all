@@ -36,7 +36,7 @@ lazy val jade =
       // Java だけのライブラリなので、Scala のライブラリもバージョンの接尾辞も付けません
       autoScalaLibrary := false,
       crossPaths := false,
-      libraryDependencies ++= glassfishCorba,
+      libraryDependencies ++= glassfishCorba :+ OriginalTestSuite.junit,
       libraryDependencies ++= Seq(
         "commons-codec" % "commons-codec" % "1.23.0",
         "com.toedter" % "jcalendar" % "1.4"
