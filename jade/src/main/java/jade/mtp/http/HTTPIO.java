@@ -39,6 +39,7 @@ Boston, MA  02111-1307, USA.
  * @version 1.0
  */
 
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: envelopes carry the characters that are not 7-bit.
 
 package jade.mtp.http;
 
@@ -49,6 +50,9 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.StandardCharsets;
 import java.util.NoSuchElementException;
 import java.util.StringTokenizer;
 
@@ -220,7 +224,7 @@ public class HTTPIO {
       body.write(CRLF);
       body.write(CRLF); //A empty line
       env.setPayloadLength(new Long(payload.length));
-      writeLowBytes(body,XMLCodec.encodeXML(env));
+      writeXML(body,XMLCodec.encodeXML(env));
       body.write(CRLF);
       //Put the boundary delimit.
       body.write(DL);
@@ -401,11 +405,13 @@ public class HTTPIO {
     while(!BLK.equals(line=readLineFromInputStream(input)));
     //Capture the XML part
     //Capture the message envelope
+    StringBuffer envelope = new StringBuffer();
     while(!boundary.equals(line=readLineFromInputStream(input))) {
       if (! line.equals(BLK)) {
-        xml.append(line); 
+        envelope.append(line); 
       }
     }
+    xml.append(decodeXML(envelope.toString()));
     //Capture the ACL part
     //JMP to ACLMessage
     while(BLK.equals(line=readLineFromInputStream(input))); // skip empty lines
@@ -598,6 +604,36 @@ public class HTTPIO {
   private static void writeLowBytes(OutputStream output, String string) throws IOException {
     for (int i = 0 ; i < string.length() ; i++ ) {
       output.write(string.charAt(i));
+    }
+  }
+
+  /**
+   * Write an XML document. The characters that are not 7-bit are written as character
+   * references, so that any XML parser reads them whatever encoding the receiver assumes.
+   */
+  private static void writeXML(OutputStream output, String xml) throws IOException {
+    int i = 0;
+    while (i < xml.length()) {
+      int c = xml.codePointAt(i);
+      i += Character.charCount(c);
+      if (c < 0x80) {
+        output.write(c);
+      } else {
+        writeLowBytes(output, "&#" + c + ";");
+      }
+    }
+  }
+
+  /**
+   * Decode an XML document read one character per byte. XML documents are in UTF-8 unless
+   * otherwise declared, but the original JADE writes one byte per character.
+   */
+  private static String decodeXML(String lowBytes) {
+    byte[] bytes = lowBytes.getBytes(StandardCharsets.ISO_8859_1);
+    try {
+      return StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
+    } catch (CharacterCodingException cce) {
+      return lowBytes;
     }
   }
 

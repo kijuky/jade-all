@@ -41,6 +41,7 @@ Boston, MA  02111-1307, USA.
  */
 
 // Modified on 2026-12-27 from the original JADE 4.6.0 source: create the XML parser through JAXP so that it works on Java 25.
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: escape the characters that have a meaning in XML.
 
 package jade.mtp.http;
 
@@ -214,8 +215,48 @@ public class XMLCodec extends DefaultHandler
    */
   private static void encodeTag(StringBuffer sb, String tag, String content) {
     sb.append(OT).append(tag).append(CT);
-    sb.append(content);
+    appendEscaped(sb,content);
     sb.append(ET).append(tag).append(CT);
+  }
+
+  /**
+   * Append a value to the content of an element or to an attribute. Line breaks and tabs are
+   * written as references, since parsers normalize them. The characters that XML does not
+   * allow, not even as references, are replaced with '?'.
+   */
+  private static void appendEscaped(StringBuffer sb, String value) {
+    String s = String.valueOf(value);
+    int i = 0;
+    while (i < s.length()) {
+      int c = s.codePointAt(i);
+      i += Character.charCount(c);
+      switch (c) {
+      case '&' :
+        sb.append("&amp;");
+        break;
+      case '<' :
+        sb.append("&lt;");
+        break;
+      case '>' :
+        sb.append("&gt;");
+        break;
+      case '"' :
+        sb.append("&quot;");
+        break;
+      case '\t' :
+      case '\n' :
+      case '\r' :
+        sb.append("&#").append(c).append(";");
+        break;
+      default :
+        sb.appendCodePoint(isXMLChar(c) ? c : '?');
+      }
+    }
+  }
+
+  private static boolean isXMLChar(int c) {
+    boolean surrogate = c >= Character.MIN_SURROGATE && c <= Character.MAX_SURROGATE;
+    return c >= 0x20 && !surrogate && c != 0xFFFE && c != 0xFFFF;
   }
   
   /** 
@@ -256,10 +297,12 @@ public class XMLCodec extends DefaultHandler
       return;
     }
     sb.append(OT).append(PROP_TAG).append(" ");
-    sb.append(PROP_ATTR).append("=\"").append(p.getName()).append("\" ");
+    sb.append(PROP_ATTR).append("=\"");
+    appendEscaped(sb,p.getName());
+    sb.append("\" ");
     sb.append(PROP_ATTR_TYPE).append("=\"").append(type).append("\"");
     sb.append(CT);
-    sb.append(v);
+    appendEscaped(sb,v);
     sb.append(ET).append(PROP_TAG).append(CT);
   }
 
@@ -289,7 +332,9 @@ public class XMLCodec extends DefaultHandler
 
   private static void encodeOneLineTag(StringBuffer sb, String tag1, String tag2, String value) {
     sb.append(OT).append(tag1).append(" ");
-    sb.append(tag2).append("=\"").append(value).append("\"/>"); 
+    sb.append(tag2).append("=\"");
+    appendEscaped(sb,value);
+    sb.append("\"/>"); 
   }
   
   /** General Encoding of the envelope */ 
