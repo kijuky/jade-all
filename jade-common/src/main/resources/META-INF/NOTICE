@@ -1,0 +1,15 @@
+jade-common
+Copyright (C) 2026 kijuky
+
+This library is free software; you can redistribute it and/or modify it under
+the terms of the GNU Lesser General Public License, version 2.1, as published
+by the Free Software Foundation. It is distributed WITHOUT ANY WARRANTY. See
+META-INF/LICENSE.
+
+Parts of this library, including the jicp and acl packages, were written with
+reference to the source code of JADE 4.6.0 and its security add-on:
+
+JADE - Java Agent DEvelopment Framework
+Copyright (C) 2000 CSELT S.p.A. and Telecom Italia S.p.A., and others.
+
+This library is not affiliated with or endorsed by Telecom Italia.
