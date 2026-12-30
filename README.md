@@ -49,6 +49,7 @@ platform.start("echo", echoAgent)
 |---|---|
 | `jade-4.6.1` | JADE 本体 |
 | `jade-for-scala` | JADE を Scala 3 らしく書くためのライブラリ |
+| `jade-common` | 上のモジュールの共通部分。通常は直接依存に加える必要はありません |
 
 ## 開発
 
@@ -63,7 +64,9 @@ sbt test
 
 | 対象 | ライセンス |
 |---|---|
-| `jade` | [GNU Lesser General Public License 2.1](jade/src/main/resources/META-INF/LICENSE) |
+| `jade`、`jade-common` | [GNU Lesser General Public License 2.1](jade/src/main/resources/META-INF/LICENSE) |
 | それ以外 | [Apache License 2.0](LICENSE) |
+
+`jade-common` は JADE に依存しませんが、JADE のソースを参照して書いた部分があるので LGPL です。
 
 `jade-for-scala` は JADE を依存として使います。組み合わせて配るときは、JADE の LGPL の条件も満たしてください。

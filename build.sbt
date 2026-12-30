@@ -10,6 +10,8 @@ val lgpl =
 // 出来上がる jar が動く Java のバージョンです。ビルドに使う JDK (.tool-versions) とは別の指定です
 val javaRelease = "25"
 val scala3Version = "3.10.1"
+val parserCombinatorsVersion = "2.5.0"
+val scodecVersion = "2.3.3"
 
 // テストのユーティリティも使う依存です
 val withTests = "compile->compile;test->test"
@@ -40,13 +42,18 @@ lazy val scala3Settings =
     Test / testForkedParallel := false
   )
 
+// Scala で書いたモジュールです。JADE を参照して書いた部分があるか、その上に作るので、JADE と同じ LGPL です
+def lgplModule(id: String): Project =
+  Project(id, file(id)).settings(scala3Settings, name := id, licenses := lgpl)
+
 // .scalafix.conf の EtaExpand と ReplacePlaceholder です
 ThisBuild / scalafixDependencies += "com.github.xuwei-k" %% "scalafix-rules" % "0.6.31"
 
 lazy val root =
   project
     .in(file("."))
-    .aggregate(jade, `jade-for-scala`)
+    // JADE と、実行環境によらない部分です
+    .aggregate(jade, `jade-for-scala`, `jade-common`)
     .settings(publish / skip := true)
 
 // JADE 本体です。取得元の Java のソースをビルドします
@@ -107,4 +114,16 @@ lazy val `jade-for-scala` =
       scala3Settings,
       name := "jade-for-scala",
       description := "Idiomatic Scala 3 syntax for JADE (Java Agent DEvelopment Framework)."
+    )
+
+// Pekko にも ZIO にも依存しない、メッセージのモデルとコーデックです。
+// ACL、HTTP の MTP のエンベロープ、JICP、JADE-S の暗号を、どの実行環境の実装からも使えるようにします
+lazy val `jade-common` =
+  lgplModule("jade-common")
+    .settings(
+      description := "Runtime-independent FIPA ACL, envelope, JICP and JADE-S codecs shared by jade-on-pekko and jade-on-zio.",
+      libraryDependencies ++= Seq(
+        "org.scala-lang.modules" %% "scala-parser-combinators" % parserCombinatorsVersion,
+        "org.scodec" %% "scodec-core" % scodecVersion
+      )
     )
