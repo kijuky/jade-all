@@ -1,0 +1,45 @@
+name: stages
+on:
+  push:
+    branches: [ci/stages]
+permissions:
+  contents: read
+jobs:
+  maven:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { stage: "4.6.0", ref: 0853e0eeb9ad0128dc4e45ad68134e0c97f4b155, java: "17", dist: temurin, goal: package }
+          - { stage: "4.6.1", ref: 24b1f6b01c4e8263fcc6ca003b128dbbde558bf6, java: "17", dist: temurin, goal: package }
+          - { stage: maven, ref: 3453c983667b500af56b1262ba4827d4dcc27cd4, java: "8", dist: zulu, goal: verify }
+    name: ${{ matrix.stage }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ matrix.ref }}" }
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with: { distribution: "${{ matrix.dist }}", java-version: "${{ matrix.java }}" }
+      - run: mvn --batch-mode --no-transfer-progress ${{ matrix.goal }}
+  sbt:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { stage: sbt, ref: 5e1886693785be01d950543db1af925bd15f1155, run: "publishLocal scalafmtCheckAll scalafmtSbtCheck" }
+          - { stage: fixes, ref: d9b9353b7681f868d94f809ec31cf09068c95da8, run: "publishLocal" }
+          - { stage: scala, ref: b50569895d3b9d15d8a5eab585f516d01be07260, run: "testFull publishLocal scalafmtCheckAll scalafmtSbtCheck 'jade-for-scala/scalafixAll --check'" }
+          - { stage: common, ref: 575dacdec4df6dc25dbd04bdb90902bd19a9baab, run: "testFull publishLocal scalafmtCheckAll scalafmtSbtCheck 'jade-common/scalafixAll --check'" }
+          - { stage: pekko, ref: 62f0aedfd716908e3e4e394eca53638e5b8e7b2e, run: "testFull publishLocal scalafmtCheckAll scalafmtSbtCheck 'jade-on-pekko/scalafixAll --check' 'jade-iiop-common/scalafixAll --check' 'jade-on-pekko-iiop/scalafixAll --check'" }
+          - { stage: it, ref: 4ab784df7325db9f1a144fb6845e87b7158f6bb7, run: "it/test it/scalafmtCheckAll scalafmtSbtCheck 'it/scalafixAll --check'" }
+          - { stage: zio, ref: 8f0feb505d75b4d738d1e7455180e615f4ab33b7, run: "testFull publishLocal scalafmtCheckAll scalafmtSbtCheck 'jade-on-zio/scalafixAll --check' 'jade-on-zio-iiop/scalafixAll --check'" }
+          - { stage: zio-it, ref: 8f0feb505d75b4d738d1e7455180e615f4ab33b7, run: "it/test it/scalafmtCheckAll" }
+          - { stage: wasm, ref: d86b5a57182fdbc6ff7fba5241bd6415c5c437ca, run: "testFull publishLocal scalafmtCheckAll scalafmtSbtCheck" }
+          - { stage: wasm-it, ref: d86b5a57182fdbc6ff7fba5241bd6415c5c437ca, run: "it/test it/scalafmtCheckAll" }
+    name: ${{ matrix.stage }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ matrix.ref }}" }
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - run: sbt --server --batch ${{ matrix.run }}
