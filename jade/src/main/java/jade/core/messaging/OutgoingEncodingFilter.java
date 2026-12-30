@@ -21,10 +21,13 @@
  Boston, MA  02111-1307, USA.
  *****************************************************************/
 
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: messages directed to other platforms are in UTF-8 when US-ASCII cannot represent them.
+
 package jade.core.messaging;
 
 //#MIDP_EXCLUDE_FILE
 
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.Hashtable;
 
@@ -219,6 +222,13 @@ public class OutgoingEncodingFilter extends Filter {
 		Long payloadLength = env.getPayloadLength();
 		if(payloadLength == null)
 			env.setPayloadLength(new Long(-1));
+		
+		// If no 'payload-encoding' slot is present, the payload is in US-ASCII, that 
+		// replaces the characters it cannot represent with '?' --> Use UTF-8 in that case
+		if (gmsg.hasForeignReceiver() && env.getPayloadEncoding() == null &&
+				!StandardCharsets.US_ASCII.newEncoder().canEncode(msg.toString())) {
+			env.setPayloadEncoding(StandardCharsets.UTF_8.name());
+		}
 	}
 	
 	/**

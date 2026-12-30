@@ -21,6 +21,8 @@ Free Software Foundation, Inc., 59 Temple Place - Suite 330,
 Boston, MA  02111-1307, USA.
 *****************************************************************/
 
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: accept words with characters that are not 7-bit.
+
 /*  
    ACLParser.jj is the Grammar File of the FIPA ACL.
      To generate the Java source code: javacc ACLParser.jj
@@ -387,7 +389,7 @@ TOKEN:
                            (["0"-"9"]) (["0"-"9"]) (["0"-"9"]) (["0"-"9"]) ["t","T"]
                            (["0"-"9"]) (["0"-"9"]) (["0"-"9"]) (["0"-"9"])
                            (["0"-"9"]) (["0"-"9"]) (["0"-"9"]) (["0"-"9"]) (["0"-"9"]) (["a"-"z","A"-"Z"])? > 
-|  < WORD :          ["!" , "\"" , "$"-"'" , "*" , "+" , "," , "." , "/" , ":"-"~"] (["*"-"~","!"-"'"])* >
+|  < WORD :          ["!" , "\"" , "$"-"'" , "*" , "+" , "," , "." , "/" , ":"-"\uFFFF"] (["*"-"\uFFFF","!"-"'"])* >
 | <STRINGLITERAL: "\"" (~["\""] | "\\" (["n","t","b","r","f","\\","\'","\""] | ["0"-"7"] (["0"-"7"])? | ["0"-"3"] ["0"-"7"] ["0"-"7"]))* "\""> 
 | < DIGIT :         ["0"-"9"] >
 | < INTEGER :       (["+","-"])? (["0"-"9"])+ >

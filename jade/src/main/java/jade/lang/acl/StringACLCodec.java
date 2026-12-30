@@ -21,6 +21,8 @@ Free Software Foundation, Inc., 59 Temple Place - Suite 330,
 Boston, MA  02111-1307, USA.
 *****************************************************************/
 
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: quote the values with characters that are not 7-bit.
+
 package jade.lang.acl;
 
 //#MIDP_EXCLUDE_FILE
@@ -373,7 +375,8 @@ public class StringACLCodec implements ACLCodec {
      * Test if the given string is a legal word using the FIPA ACL spec.
      * In addition to FIPA's restrictions, place the additional restriction 
      * that a Word can not contain a '\"', that would confuse the parser at
-     * the other end.
+     * the other end. The parser of the original JADE does not accept words with
+     * characters that are not 7-bit either.
      */
     static private boolean isAWord( String s) {
 				// This should permit strings of length 0 to be encoded.
@@ -385,7 +388,7 @@ public class StringACLCodec implements ACLCodec {
 				for( int i=0; i< s.length(); i++) {
 						char c = s.charAt(i);
 						if( c == '"' || c == '(' || 
-								c == ')' || c <= 0x20 )
+								c == ')' || c <= 0x20 || c >= 0x80 )
 								return false;
 				}
 				return true;
