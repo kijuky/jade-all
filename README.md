@@ -43,16 +43,16 @@ platform.start("echo", echoAgent)
 
 ## モジュール
 
-どれも groupId は `io.github.kijuky` で、バージョンは同じです。JADE 本体のほかは Scala 3 のライブラリです。
+どれも groupId は `io.github.kijuky` で、バージョンは同じです。JADE 本体のほかは Scala 3 のライブラリです。くわしい説明は [Wiki](https://github.com/kijuky/jade/wiki) にあります。
 
-| モジュール | 内容 |
-|---|---|
-| `jade-4.6.1` | JADE 本体 |
-| `jade-for-scala` | JADE を Scala 3 らしく書くためのライブラリ |
-| `jade-on-pekko`、`jade-on-pekko-iiop` | Apache Pekko の上で動く FIPA のプラットフォーム。JADE のコンテナーとも、メインコンテナーともつながります |
-| `jade-on-zio`、`jade-on-zio-iiop` | ZIO の上で動く FIPA のプラットフォーム（実験的） |
-| `jade-wasm`、`jade-on-pekko-wasm`、`jade-on-zio-wasm` | WebAssembly で書いたエージェントを、プラットフォームの間で移動させます |
-| `jade-common`、`jade-iiop-common`、`jade-wasm-common` | 上のモジュールの共通部分。通常は直接依存に加える必要はありません |
+| モジュール | 内容 | 説明 |
+|---|---|---|
+| `jade-4.6.1` | JADE 本体 | [JADE からの変更点](https://github.com/kijuky/jade/wiki/JADE-からの変更点) |
+| `jade-for-scala` | JADE を Scala 3 らしく書くためのライブラリ | [上の例](#jade-for-scala) |
+| `jade-on-pekko`、`jade-on-pekko-iiop` | Apache Pekko の上で動く FIPA のプラットフォーム。JADE のコンテナーとも、メインコンテナーともつながります | [jade-on-pekko](https://github.com/kijuky/jade/wiki/jade-on-pekko)、[セキュリティ](https://github.com/kijuky/jade/wiki/jade-on-pekko-のセキュリティ) |
+| `jade-on-zio`、`jade-on-zio-iiop` | ZIO の上で動く FIPA のプラットフォーム（実験的） | [jade-on-zio](https://github.com/kijuky/jade/wiki/jade-on-zio) |
+| `jade-wasm`、`jade-on-pekko-wasm`、`jade-on-zio-wasm` | WebAssembly で書いたエージェントを、プラットフォームの間で移動させます | [WASM のエージェント](https://github.com/kijuky/jade/wiki/WASM-のエージェント)、[移動プロトコル](https://github.com/kijuky/jade/wiki/WASM-エージェントの移動プロトコル) |
+| `jade-common`、`jade-iiop-common`、`jade-wasm-common` | 上のモジュールの共通部分。通常は直接依存に加える必要はありません | [jade-common](https://github.com/kijuky/jade/wiki/jade-common) |
 
 ## 開発
 
@@ -63,7 +63,7 @@ mise install
 sbt test
 ```
 
-結合テストは `sbt it/test` で動かします。
+結合テストとリリースの手順は [ビルドとリリース](https://github.com/kijuky/jade/wiki/ビルドとリリース) にあります。
 
 ## ライセンス
 
