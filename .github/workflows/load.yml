@@ -1,0 +1,56 @@
+name: load
+
+on:
+  pull_request:
+    # ラベルを付けるとスキップし、外すと動かすため
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]
+  # 長い負荷テストは、Actions の画面から起動します
+  workflow_dispatch:
+    inputs:
+      platforms:
+        description: プラットフォーム（zio、pekko、jade をカンマで区切る）
+        default: zio
+      scenarios:
+        description: 条件の名前（カンマで区切る。soak は 1 時間）
+        default: soak
+      changes:
+        description: 条件の変更（例 seconds=600）
+        required: false
+
+permissions:
+  contents: read
+
+# 同じ PR に次の push やラベルの変更があったら、古い実行は取り消します
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  # 欠落や順番の乱れがあれば失敗する負荷テスト。PR に skip-load-test のラベルを付けるとスキップする
+  load:
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'skip-load-test') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 360 || 30 }}
+    env:
+      LOAD_TEST: it/Test/runMain io.github.kijuky.jade.load.LoadTest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # バージョンをタグから決めるため
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - name: 短い負荷テスト
+        if: github.event_name != 'workflow_dispatch'
+        # jade-on-pekko のコンテナーの間は、コマンドのたびに接続が残る不具合を直すまで含めない
+        run: |
+          sbt --server --batch "$LOAD_TEST zio local,container,http,many,crowd,flood,slow,ghosts,churn,joins"
+          sbt --server --batch "$LOAD_TEST zio soak seconds=60"
+          sbt --server --batch "$LOAD_TEST pekko local,http"
+      - name: 選んだ負荷テスト
+        if: github.event_name == 'workflow_dispatch'
+        run: sbt --server --batch "$LOAD_TEST $PLATFORMS $SCENARIOS $CHANGES"
+        env:
+          PLATFORMS: ${{ inputs.platforms }}
+          SCENARIOS: ${{ inputs.scenarios }}
+          CHANGES: ${{ inputs.changes }}
