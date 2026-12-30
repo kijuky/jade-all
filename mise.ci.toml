@@ -3,4 +3,4 @@
 [tools]
 "github:moznion/cccc" = "1.10.3"
 cloc = "2.12"
-"github:kucherenko/jscpd" = "5.4.3"
+"github:kucherenko/jscpd" = "5.4.4"
