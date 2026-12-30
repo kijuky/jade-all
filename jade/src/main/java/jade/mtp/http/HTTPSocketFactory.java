@@ -28,6 +28,8 @@ Free Software Foundation, Inc., 59 Temple Place - Suite 330,
 Boston, MA  02111-1307, USA.
 *****************************************************************/
 
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: each MTP has its own socket factory, so that HTTP and HTTPS MTPs can live in the same JVM.
+
 package jade.mtp.http;
 
 //#PJAVA_EXCLUDE_FILE
@@ -58,24 +60,40 @@ import jade.mtp.http.https.*;
 //#DOTNET_EXCLUDE_END
 
 /**
- * Singleton class for obtaining sockets. HTTP MTP calls methods use this class
- * every time that a socket is needed. 
+ * Class for obtaining sockets. HTTP MTP calls methods use this class
+ * every time that a socket is needed. Each activated MTP has its own instance,
+ * configured with its own address and profile.
  * 
  * @author <a href="mailto:Joan.Ametller@uab.es">Joan Ametller Esquerra</a>
  * 
  */
 public class HTTPSocketFactory {
 
-  public static HTTPSocketFactory getInstance() {
+  /**
+   * Get the instance of the last activated MTP. The MTPs do not use it.
+   */
+  public static synchronized HTTPSocketFactory getInstance() {
     if (_instance == null)
       _instance = new HTTPSocketFactory();
     return _instance;
   }
 
+  /**
+   * Create the instance of an MTP
+   */
+  static HTTPSocketFactory create(Profile profile, HTTPAddress hta) throws Exception {
+    HTTPSocketFactory result = new HTTPSocketFactory();
+    result.configure(profile, hta);
+    synchronized (HTTPSocketFactory.class) {
+      _instance = result;
+    }
+    return result;
+  }
+
 	public void configure(Profile profile, HTTPAddress hta) throws Exception {
 		//#DOTNET_EXCLUDE_BEGIN
-		if (hta.getProto().equals("https")) {
-			_usingHttps = true;
+		_usingHttps = hta.getProto().equals("https");
+		if (_usingHttps) {
 			try {
 				String trustManagerClass =
 					profile.getParameter(
@@ -95,10 +113,9 @@ public class HTTPSocketFactory {
 					(HTTPSKeyManager)Class.forName(keyManagerClass).newInstance();
 				km.init(profile);
 
-				if (profile
+				_needClientAuth = profile
 					.getParameter(PREFIX + "needClientAuth", "no")
-					.equals("yes"))
-					_needClientAuth = true;
+					.equals("yes");
 
 				SSLContext sctx = SSLContext.getInstance("TLS");
 				sctx.init(new KeyManager[] { km }, new TrustManager[] { tm }, null);

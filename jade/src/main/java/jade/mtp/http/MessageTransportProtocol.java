@@ -39,6 +39,7 @@
  * @version 1.0
  */
 
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: each MTP has its own socket factory, so that HTTP and HTTPS MTPs can live in the same JVM.
 
 package jade.mtp.http;
 
@@ -171,6 +172,7 @@ public class MessageTransportProtocol implements MTP {
 		boolean changePortIfBusy = false;
 		String saxClass = null;
 		HTTPAddress hta = null;
+		HTTPSocketFactory sfac = null;
 		try {
 			if (ta != null) {
 				hta = (HTTPAddress)ta;
@@ -209,7 +211,6 @@ public class MessageTransportProtocol implements MTP {
 			numKA     = Integer.parseInt(p.getParameter(PREFIX+"numKeepAlive",MAX_KA));
 			policy    = (p.getParameter(PREFIX+"policy",POLICY).equals("aggressive"))?true:false;
 			int outPort   = Integer.parseInt(p.getParameter(PREFIX+"outPort",OUT_PORT));
-			ka = new KeepAlive(numKA, outPort, policy);
 			keepAlive = numKA > 0;
 			proxyHost = p.getParameter(PREFIX+"proxyHost",null);
 			if (proxyHost != null) {
@@ -222,11 +223,12 @@ public class MessageTransportProtocol implements MTP {
 			
 			//#PJAVA_EXCLUDE_BEGIN
 			try{
-				HTTPSocketFactory.getInstance().configure(p, hta);
+				sfac = HTTPSocketFactory.create(p, hta);
 			} catch(Exception e){
 				throw new MTPException("Error configuring Socket Factory", e);
 			}
 			//#PJAVA_EXCLUDE_END
+			ka = new KeepAlive(numKA, outPort, policy, sfac);
 			// System.out.println("Parameters set:");
 			// System.out.println("- KA "+numKA);
 			// System.out.println("- Policy "+policy);
@@ -244,7 +246,7 @@ public class MessageTransportProtocol implements MTP {
 		//Creation of the Server
 		try {
 			//Create object server
-			HTTPServer srv = new HTTPServer(interfaceAddress, port,disp,numKA,saxClass,timeout, changePortIfBusy);
+			HTTPServer srv = new HTTPServer(interfaceAddress, port,disp,numKA,saxClass,timeout, changePortIfBusy, sfac);
 			int actualPort = srv.getLocalPort();
 			if (actualPort != port) {
 				// The selected port is busy and a new one was selected --> Update the transport address

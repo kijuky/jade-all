@@ -38,6 +38,7 @@
  * @version 1.0
  */
 
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: each MTP has its own socket factory, so that HTTP and HTTPS MTPs can live in the same JVM.
 
 package jade.mtp.http;
 
@@ -68,10 +69,12 @@ public class KeepAlive {
 		private HTTPAddress    address;
 		private Vector         connections;
 		private int outPort;
+		private HTTPSocketFactory sfac;
 		
-		KAConnection(HTTPAddress a, int outPort) {
+		KAConnection(HTTPAddress a, int outPort, HTTPSocketFactory sfac) {
 			address = a;
 			this.outPort = outPort;
+			this.sfac = sfac;
 		}
 		
 		public void open() throws IOException {
@@ -80,7 +83,6 @@ public class KeepAlive {
 			// Open a new connection
 			Socket client;
 			//#PJAVA_EXCLUDE_BEGIN
-			HTTPSocketFactory sfac = HTTPSocketFactory.getInstance();
 			if (outPort > 0) {
 				client = sfac.createSocket(address.getHost(),address.getPortNo(),InetAddress.getLocalHost(),outPort);
 			} else {
@@ -170,14 +172,21 @@ public class KeepAlive {
 	private final int      dim;
 	private final int      outPort;
 	private final boolean  agressive;
+	private final HTTPSocketFactory sfac;
 	private final HashMap locks = new HashMap();
 	
 	/** Constructor */
 	public KeepAlive(int dim, int outPort, boolean agressive) {
+		this(dim, outPort, agressive, HTTPSocketFactory.getInstance());
+	}
+	
+	/** Constructor: the connections get their sockets from the given factory */
+	KeepAlive(int dim, int outPort, boolean agressive, HTTPSocketFactory sfac) {
 		connections = new Vector(dim);
 		this.dim = dim;
 		this.outPort = outPort;
 		this.agressive = agressive;
+		this.sfac = sfac;
 	}
 	
 	/** add a new connection */
@@ -244,7 +253,7 @@ public class KeepAlive {
 	private KAConnection createConnection(final HTTPAddress url) throws MTPException {
 		KeepAlive.KAConnection kac = null;
 		try {
-			kac = new KAConnection(url, outPort);
+			kac = new KAConnection(url, outPort, sfac);
 			kac.open();
 			return kac;
 		} catch (IOException e) {
