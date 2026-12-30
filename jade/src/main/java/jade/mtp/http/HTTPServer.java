@@ -39,6 +39,7 @@
  * @version 1.0
  */
 
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: each MTP has its own socket factory, so that HTTP and HTTPS MTPs can live in the same JVM.
 
 package jade.mtp.http;
 
@@ -82,6 +83,11 @@ public class HTTPServer extends Thread {
 	
 	/** Constructor: Store the information*/
 	public HTTPServer(String interfaceAddress, int p, InChannel.Dispatcher d, int m, String s, int t, boolean changePortIfBusy) throws IOException {
+		this(interfaceAddress, p, d, m, s, t, changePortIfBusy, HTTPSocketFactory.getInstance());
+	}
+	
+	/** Constructor: Store the information, and get the server socket from the given factory*/
+	HTTPServer(String interfaceAddress, int p, InChannel.Dispatcher d, int m, String s, int t, boolean changePortIfBusy, HTTPSocketFactory sfac) throws IOException {
 		address    = interfaceAddress;
 		port       = p;
 		dispatcher = d;
@@ -97,7 +103,7 @@ public class HTTPServer extends Thread {
 		timeout = t;
 		try {
 			//#PJAVA_EXCLUDE_BEGIN 
-			server = HTTPSocketFactory.getInstance().createServerSocket(address, port);
+			server = sfac.createServerSocket(address, port);
 			//#PJAVA_EXCLUDE_END
 			/*#PJAVA_INCLUDE_BEGIN
 			 server = new ServerSocket(port);
@@ -107,7 +113,7 @@ public class HTTPServer extends Thread {
 			if (changePortIfBusy) {
 				// The specified port is busy. Let the system find a free one
 				//#PJAVA_EXCLUDE_BEGIN	
-				server = HTTPSocketFactory.getInstance().createServerSocket(address, 0);
+				server = sfac.createServerSocket(address, 0);
 				//#PJAVA_EXCLUDE_END
 				/*#PJAVA_INCLUDE_BEGIN
 				 server = new ServerSocket(0);
