@@ -32,6 +32,7 @@
  * Boston, MA  02111-1307, USA.
  * **************************************************************
  */
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: a container started just after another one terminated in the same JVM does not share its skeletons and ICPs.
 
 
 package jade.imtp.leap;
@@ -111,6 +112,12 @@ class CommandDispatcher implements StubHelper, ICP.Listener {
 	 * object must be built to be sent to a remote JVM.
 	 */
 	protected Map ids = new HashMap();
+	
+	/**
+	 * The remotized objects whose skeletons are going to be deregistered after a while.
+	 * See deregisterSkeleton()
+	 */
+	private final List terminating = new ArrayList();
 	
 	/**
 	 * A counter that is used for determining IDs for remotized objects.
@@ -760,6 +767,9 @@ class CommandDispatcher implements StubHelper, ICP.Listener {
 			// JVM it needs some time to broadcast the termination of this node
 			// to its replicas (if any) --> asynchronously deregister the skeleton after 
 			// a while
+			if (ids.containsKey(remoteObject) && !terminating.contains(remoteObject)) {
+				terminating.add(remoteObject);
+			}
 			Thread t = new Thread() {
 				public void run() {
 					try {
@@ -773,13 +783,34 @@ class CommandDispatcher implements StubHelper, ICP.Listener {
 		} 
 	}
 	
-	private synchronized void removeRemoteObject(Object remoteObject) {
-		Object id = ids.remove(remoteObject);
-		if (id != null) {
-			if (myLogger.isLoggable(Logger.FINE)) {
-				myLogger.log(Logger.FINE, "Asynchronous deregisteration of skeleton for remotized object "+remoteObject+". ID is "+id);
+	/**
+	 * This method is called when a new container starts. If all registered objects are just waiting for the delayed 
+	 * deregistration, all containers in this JVM have terminated --> Deregister them (and close all ICPs) now. 
+	 * Otherwise the new container would share the ICPs, the PlatformManager and the platform name of the old ones.
+	 * As this may discard this CommandDispatcher, it must be retrieved again after calling this method.
+	 */
+	synchronized void completeTermination() {
+		if (terminating.size() == ids.size()) {
+			Object[] remoteObjects = terminating.toArray();
+			for (int i = 0; i < remoteObjects.length; i++) {
+				removeRemoteObject(remoteObjects[i]);
 			}
-	 		skeletons.remove(id);
+		}
+	}
+	
+	private synchronized void removeRemoteObject(Object remoteObject) {
+		terminating.remove(remoteObject);
+		Object id = ids.remove(remoteObject);
+		if (id == null) {
+			// Already deregistered. The ICPs, if any, belong to a container that has started in the meanwhile
+			return;
+		}
+		if (myLogger.isLoggable(Logger.FINE)) {
+			myLogger.log(Logger.FINE, "Asynchronous deregisteration of skeleton for remotized object "+remoteObject+". ID is "+id);
+		}
+		// PlatformManagers always have the same ID --> Do not remove the skeleton of one registered in the meanwhile
+		if (!isUsed(id)) {
+			skeletons.remove(id);
 		}
 		
 		// When there are no more skeletons, shutdown the CommandDispatcher (this closes all ICPs)
@@ -789,6 +820,16 @@ class CommandDispatcher implements StubHelper, ICP.Listener {
 			}
 			shutDown();
 		} 
+	}
+	
+	private boolean isUsed(Object id) {
+		Iterator it = ids.values().iterator();
+		while (it.hasNext()) {
+			if (it.next().equals(id)) {
+				return true;
+			}
+		}
+		return false;
 	}
 	
 	public Stub buildLocalStub(Object remotizedObject) throws IMTPException {

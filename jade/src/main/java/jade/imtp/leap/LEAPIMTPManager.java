@@ -31,6 +31,7 @@
  * Boston, MA  02111-1307, USA.
  * **************************************************************
  */
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: release the resources of the containers just terminated in the same JVM before starting another one.
 
 package jade.imtp.leap;
 
@@ -95,6 +96,9 @@ public class LEAPIMTPManager implements IMTPManager {
 		
 		// Get the CommandDispatcher for the local platform
 		String platformName = p.getParameter(Profile.PLATFORM_ID, null);
+		theDispatcher = CommandDispatcher.getDispatcher(platformName);
+		// Containers just terminated in this JVM may still have to release their resources --> Do not share them
+		theDispatcher.completeTermination();
 		theDispatcher = CommandDispatcher.getDispatcher(platformName);
 		
 		// Add to the CommandDispatcher the ICPs specified in the Profile
