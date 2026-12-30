@@ -38,6 +38,9 @@ jobs:
           check jade-4.6.1 'GNU LESSER'
           check jade-for-scala 'Apache License'
           check jade-common 'GNU LESSER'
+          check jade-iiop-common 'GNU LESSER'
+          check jade-on-pekko 'GNU LESSER'
+          check jade-on-pekko-iiop 'GNU LESSER'
 
   # 整形されていなければ失敗する
   scalafmt:
@@ -53,7 +56,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-      - run: sbt --server --batch 'jade-for-scala/scalafixAll --check' 'jade-common/scalafixAll --check'
+      - run: sbt --server --batch 'jade-for-scala/scalafixAll --check' 'jade-common/scalafixAll --check' 'jade-iiop-common/scalafixAll --check' 'jade-on-pekko/scalafixAll --check' 'jade-on-pekko-iiop/scalafixAll --check'
       # project/ は scalafix の対象外なので、先頭以外の import はここで拒否する
       - run: if grep -rnE '^[[:space:]]+import ' project --include='*.scala'; then exit 1; fi
 

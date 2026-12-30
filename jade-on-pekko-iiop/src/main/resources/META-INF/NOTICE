@@ -1,0 +1,15 @@
+jade-on-pekko-iiop
+Copyright (C) 2026 kijuky
+
+This library is free software; you can redistribute it and/or modify it under
+the terms of the GNU Lesser General Public License, version 2.1, as published
+by the Free Software Foundation. It is distributed WITHOUT ANY WARRANTY. See
+META-INF/LICENSE.
+
+This library is built on jade-iiop-common, whose fipa.idl is derived from the
+fipa.idl of JADE 4.6.0:
+
+JADE - Java Agent DEvelopment Framework
+Copyright (C) 2000 CSELT S.p.A. and Telecom Italia S.p.A., and others.
+
+This library is not affiliated with or endorsed by Telecom Italia.

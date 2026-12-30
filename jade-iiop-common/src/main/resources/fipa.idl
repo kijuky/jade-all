@@ -1,0 +1,74 @@
+// Derived from the fipa.idl of JADE 4.6.0. Comments are rewritten. Notice added on 2026-12-29.
+// Copyright (C) 2000 CSELT S.p.A. and Telecom Italia S.p.A. (JADE), 2026 kijuky. LGPL 2.1.
+// FIPA の IIOP 転送（SC00075）のインターフェースです
+module FIPA {
+  typedef string URL;
+  typedef sequence<string> strings;
+
+  struct Property {
+    string keyword;
+    any value;
+  };
+
+  struct AgentID {
+    string name;
+    sequence<URL> addresses;
+    sequence<AgentID> resolvers;
+    sequence<Property> userDefinedProperties;
+  };
+  typedef sequence<AgentID> AgentIDs;
+
+  struct DateTime {
+    short year;
+    short month;
+    short day;
+    short hour;
+    short minutes;
+    short seconds;
+    short milliseconds;
+    char typeDesignator;
+  };
+
+  struct ReceivedObject {
+    URL by;
+    URL from;
+    DateTime date;
+    string id;
+    string via;
+  };
+
+  typedef sequence<Property> TransportBehaviourType;
+
+  // 要素が 1 つまでの列で、省略できる項目を表します
+  typedef sequence<AgentID, 1> OptAgentID;
+  typedef sequence<DateTime, 1> OptDateTime;
+  typedef sequence<TransportBehaviourType, 1> OptTransportBehaviourType;
+  typedef sequence<ReceivedObject, 1> OptReceivedObject;
+
+  struct Envelope {
+    AgentIDs to;
+    OptAgentID from;
+    string comments;
+    string aclRepresentation;
+    long payloadLength;
+    string payloadEncoding;
+    OptDateTime date;
+    strings encrypted;
+    AgentIDs intendedReceiver;
+    OptReceivedObject received;
+    OptTransportBehaviourType transportBehaviour;
+    sequence<Property> userDefinedProperties;
+  };
+
+  typedef sequence<Envelope> Envelopes;
+  typedef sequence<octet> Payload;
+
+  struct FipaMessage {
+    Envelopes messageEnvelopes;
+    Payload messageBody;
+  };
+
+  interface MTS {
+    oneway void message(in FipaMessage aFipaMessage);
+  };
+};
