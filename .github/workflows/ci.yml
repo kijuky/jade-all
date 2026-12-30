@@ -41,6 +41,8 @@ jobs:
           check jade-iiop-common 'GNU LESSER'
           check jade-on-pekko 'GNU LESSER'
           check jade-on-pekko-iiop 'GNU LESSER'
+          check jade-on-zio 'GNU LESSER'
+          check jade-on-zio-iiop 'GNU LESSER'
 
   # オリジナルの JADE や IIOP との通信を確かめる結合テスト。公式の JADE のテストは original.yml で動かします
   it:
@@ -66,7 +68,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-      - run: sbt --server --batch 'jade-for-scala/scalafixAll --check' 'jade-common/scalafixAll --check' 'jade-iiop-common/scalafixAll --check' 'jade-on-pekko/scalafixAll --check' 'jade-on-pekko-iiop/scalafixAll --check' 'it/scalafixAll --check'
+      - run: sbt --server --batch 'jade-for-scala/scalafixAll --check' 'jade-common/scalafixAll --check' 'jade-iiop-common/scalafixAll --check' 'jade-on-pekko/scalafixAll --check' 'jade-on-pekko-iiop/scalafixAll --check' 'jade-on-zio/scalafixAll --check' 'jade-on-zio-iiop/scalafixAll --check' 'it/scalafixAll --check'
       # project/ は scalafix の対象外なので、先頭以外の import はここで拒否する
       - run: if grep -rnE '^[[:space:]]+import ' project --include='*.scala'; then exit 1; fi
 

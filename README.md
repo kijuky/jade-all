@@ -50,6 +50,7 @@ platform.start("echo", echoAgent)
 | `jade-4.6.1` | JADE 本体 |
 | `jade-for-scala` | JADE を Scala 3 らしく書くためのライブラリ |
 | `jade-on-pekko`、`jade-on-pekko-iiop` | Apache Pekko の上で動く FIPA のプラットフォーム。JADE のコンテナーとも、メインコンテナーともつながります |
+| `jade-on-zio`、`jade-on-zio-iiop` | ZIO の上で動く FIPA のプラットフォーム（実験的） |
 | `jade-common`、`jade-iiop-common` | 上のモジュールの共通部分。通常は直接依存に加える必要はありません |
 
 ## 開発
@@ -67,9 +68,9 @@ sbt test
 
 | 対象 | ライセンス |
 |---|---|
-| `jade`、`jade-common`、`jade-iiop-common`、`jade-on-pekko`、`jade-on-pekko-iiop` | [GNU Lesser General Public License 2.1](jade/src/main/resources/META-INF/LICENSE) |
+| `jade`、`jade-common`、`jade-iiop-common`、`jade-on-pekko`、`jade-on-pekko-iiop`、`jade-on-zio`、`jade-on-zio-iiop` | [GNU Lesser General Public License 2.1](jade/src/main/resources/META-INF/LICENSE) |
 | それ以外 | [Apache License 2.0](LICENSE) |
 
-`jade-common` と `jade-on-pekko` は JADE に依存しませんが、JADE のソースを参照して書いた部分があるので LGPL です。IIOP のモジュール（`jade-iiop-common` など）は、その `jade-common` の上に作っているので LGPL です。
+`jade-common` と `jade-on-pekko` は JADE に依存しませんが、JADE のソースを参照して書いた部分があるので LGPL です。`jade-on-zio` と、IIOP のモジュール（`jade-iiop-common` など）は、その `jade-common` の上に作っているので LGPL です。
 
 `jade-for-scala` は JADE を依存として使います。組み合わせて配るときは、JADE の LGPL の条件も満たしてください。
