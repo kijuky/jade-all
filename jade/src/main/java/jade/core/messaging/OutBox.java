@@ -1,3 +1,4 @@
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: messages directed to agents living in other platforms are delivered one by one.
 package jade.core.messaging;
 
 //import java.util.Hashtable;
@@ -178,10 +179,11 @@ class OutBox {
 		//#J2ME_EXCLUDE_BEGIN
 		// Multiple-delivery
 		// Activate it if enabled and either there are at least 3 pending messages for the same receiver or we are over the warning size
-		if (b.size() >= 3 || size > warningSize && enableMultipleDelivery) {
+		// Messages for a foreign receiver go through an MTP, that sends each message with its own envelope --> Never group them
+		if (!pm.getMessage().hasForeignReceiver() && (b.size() >= 3 || size > warningSize && enableMultipleDelivery)) {
 			int mulMessageSize = s;
 			java.util.List<GenericMessage> mm = null;
-			while (!b.isEmpty() && (mulMessageSize < 100000)) { // Max 100 Kbyte
+			while (!b.isEmpty() && (mulMessageSize < 100000) && !b.getFirst().getMessage().hasForeignReceiver()) { // Max 100 Kbyte
 				if (mm == null) {
 					mm = new java.util.ArrayList<GenericMessage>();
 					mm.add(pm.getMessage());
@@ -333,6 +335,10 @@ class OutBox {
 
 		private void addLast(PendingMsg pm) {
 			messages.add(pm);
+		}
+
+		private PendingMsg getFirst() {
+			return (PendingMsg) messages.get(0);
 		}
 
 		private PendingMsg removeFirst() {
