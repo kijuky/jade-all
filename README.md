@@ -70,6 +70,7 @@ sbt test
 | 対象 | ライセンス |
 |---|---|
 | `jade`、`jade-common`、`jade-iiop-common`、`jade-on-pekko`、`jade-on-pekko-iiop`、`jade-on-zio`、`jade-on-zio-iiop`、`jade-wasm-common`、`jade-wasm`、`jade-on-pekko-wasm`、`jade-on-zio-wasm` | [GNU Lesser General Public License 2.1](jade/src/main/resources/META-INF/LICENSE) |
+| `it/src/test/java`、`it/src/test/resources/test`（公式の JADE のテスト） | [GNU Lesser General Public License 2.1](jade/src/main/resources/META-INF/LICENSE) |
 | それ以外 | [Apache License 2.0](LICENSE) |
 
 `jade-common` と `jade-on-pekko` は JADE に依存しませんが、JADE のソースを参照して書いた部分があるので LGPL です。`jade-on-zio` と、IIOP のモジュール（`jade-iiop-common` など）、WASM のモジュール（`jade-wasm-common` など）は、その `jade-common` の上に作っているので LGPL です。
