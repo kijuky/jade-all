@@ -24,7 +24,7 @@ Boston, MA  02111-1307, USA.
 *****************************************************************/
 
 // Modified on 2026-12-27 from the original JADE 4.6.0 source: changed so that IIOP works on Java 25.
-// Modified on 2026-12-30 from the original JADE 4.6.0 source: ports are unsigned, from 0 to 65535.
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: ports are unsigned, from 0 to 65535, and lengths of any size are read correctly.
 
 package jade.mtp.iiop;
 
@@ -993,8 +993,8 @@ Notice that, in the third case, BIG_ENDIAN is assumed by default. In the first a
 
       public int readLong() {
 	setReadAlignment(4);
-	int result = (readBuffer[readIndex++] << 24) + (readBuffer[readIndex++] << 16);
-	result += (readBuffer[readIndex++] << 8) + readBuffer[readIndex++];
+	int result = (readBuffer[readIndex++] << 24) + ((readBuffer[readIndex++] & 0xFF) << 16);
+	result += ((readBuffer[readIndex++] & 0xFF) << 8) + (readBuffer[readIndex++] & 0xFF);
 	return result;
       }
 
@@ -1055,7 +1055,7 @@ Notice that, in the third case, BIG_ENDIAN is assumed by default. In the first a
 
       public int readLong() {
 	setReadAlignment(4);
-	int result = readBuffer[readIndex++] + (readBuffer[readIndex++] << 8) + (readBuffer[readIndex++] << 16) + (readBuffer[readIndex++] << 24);
+	int result = (readBuffer[readIndex++] & 0xFF) + ((readBuffer[readIndex++] & 0xFF) << 8) + ((readBuffer[readIndex++] & 0xFF) << 16) + (readBuffer[readIndex++] << 24);
 	return result;
       }
 
