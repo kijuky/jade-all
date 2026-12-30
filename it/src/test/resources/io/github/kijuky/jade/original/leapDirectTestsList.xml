@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- test/leap/LEAPTestsList.xml のうち、分割コンテナーをメインコンテナーに直接つないで確かめるものです -->
+<TestsList>
+	<Test name="BackEnd in main container fault tolerance" skip="false">
+		<TestClassName>test.leap.tests.TestBackEndFault</TestClassName>
+	</Test>
+</TestsList>

@@ -4,8 +4,9 @@
 	<!ENTITY % inline "#PCDATA|em|br|UL|LI|b">
 	]>
 -->
+	<!-- 往復の時間を測る benchmark アドオンのクラスが、公開されていません -->
 	<TestsList> 
-		<Test name="Round trip time - single container" skip="false">
+		<Test name="Round trip time - single container" skip="true">
 			<TestClassName>test.roundTripTime.tests.TestRTT1Container</TestClassName>
 			<WhatTest> Measures the average round trip time in communication between agents in the same container</WhatTest>
 			<HowWorkTest>A "sender" agent sends an ACLMessage to a "receiver" agent, active in the same container, who replies with another ACLMessage. 
@@ -14,7 +15,7 @@
 				varies when the number of active agents and exchanged messages increases.</HowWorkTest>
 			<WhenTestPass>The test completes without exceptions.</WhenTestPass>
 		</Test>		
-		<Test name="Round trip time - two containers" skip="false">
+		<Test name="Round trip time - two containers" skip="true">
 			<TestClassName>test.roundTripTime.tests.TestRTT2Containers</TestClassName>
 			<WhatTest> Measures the average round trip time in communication between agents in two different containers belonging to the same platform and active on the same host</WhatTest>
 			<HowWorkTest>A "sender" agent sends an ACLMessage to a "receiver" agent, active in a different container, who replies with another ACLMessage. 
@@ -23,7 +24,7 @@
 				varies when the number of active agents and exchanged messages increases.</HowWorkTest>
 			<WhenTestPass>The test completes without exceptions.</WhenTestPass>
 		</Test>		
-		<Test name="Round trip time - two containers two hosts" skip="false">
+		<Test name="Round trip time - two containers two hosts" skip="true">
 			<TestClassName>test.roundTripTime.tests.TestRTT2Containers2Hosts</TestClassName>
 			<WhatTest> Measures the average round trip time in communication between agents in two different containers belonging to the same platform and active on two different hosts.
 				<br></br>
@@ -34,7 +35,7 @@
 				varies when the number of active agents and exchanged messages increases.</HowWorkTest>
 			<WhenTestPass>The test completes without exceptions.</WhenTestPass>
 		</Test>		
-		<Test name="Round trip time - two platforms IIOP" skip="false">
+		<Test name="Round trip time - two platforms IIOP" skip="true">
 			<TestClassName>test.roundTripTime.tests.TestRTT2Platforms2HostsIIOP</TestClassName>
 			<WhatTest> Measures the average round trip time in communication between agents in two different platforms running on two different hosts and communicating by means of the IIOP MTP.
 				<br></br>

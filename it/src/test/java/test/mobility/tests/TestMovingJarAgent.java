@@ -83,10 +83,15 @@ public class TestMovingJarAgent extends Test {
 				try {
 					log("--- 4) Create a second agent from a separate Jar file specifying an explicit jar-name");
 					movingJarAgent2 = TestUtility.createAgent(myAgent, "dummy2", "test.mobility.separate.jar.JarAgent[code=testJarAgent.jar]", null);
+					// JADE は、setup() の始まる前に動かしたエージェントの移動を失うことがあるので、始まるのを待ちます
+					Thread.sleep(1000);
 				}
 				catch (TestException te) {
 					failed("--- ERROR creating a second agent from a separate Jar file. "+te);
 					te.printStackTrace();					
+				}
+				catch (InterruptedException ie) {
+					failed("--- interrupted while waiting for the second agent to start. "+ie);
 				}
 			}
 		});

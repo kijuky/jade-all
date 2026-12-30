@@ -76,7 +76,8 @@
 			<WhenTestPass> The test passes if the Property value in the retrieved ServiceDescription is equals to that in the registered description</WhenTestPass>
 		</Test>		
 
-		<Test name="Fedaration" skip="false">
+		<!-- DF に連合を頼む JADE-DF-Applet オントロジーは、アプレットと一緒に削除しました。テストのクラスもありません -->
+		<Test name="Fedaration" skip="true">
 			<TestClassName>test.domain.df.tests.TestFederation</TestClassName>
 			<WhatTest> Tests DF federation and recursive search on federated DF.</WhatTest>
 			<HowWorkTest> 

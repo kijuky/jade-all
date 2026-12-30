@@ -190,5 +190,6 @@ lazy val it =
     .settings(
       scala3Settings,
       name := "jade-it",
+      OriginalTestSuite.integration,
       publish / skip := true
     )

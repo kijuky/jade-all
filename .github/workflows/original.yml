@@ -1,0 +1,50 @@
+name: original
+
+on:
+  pull_request:
+    # ラベルを付けるとスキップし、外すと動かすため
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# 同じ PR に次の push やラベルの変更があったら、古い実行は取り消します
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  # 公式の JADE のテスト。PR に skip-original-tests のラベルを付けるとスキップする
+  original:
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'skip-original-tests') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # 使うポートが決まっていて、1 台では 1 組ずつしか動かせないので、時間がそろうように 3 台に分けます。
+        # rest は、ほかの 2 つに書いていない組の全部です
+        include:
+          - name: split
+            suites: >-
+              *.original.SplitContainerSuite *.original.LeapSuite
+          - name: directory
+            suites: >-
+              *.original.DfSuite *.original.PersistentDfSuite *.original.TwoPhaseSuite *.original.UdpMonitorSuite
+          - name: rest
+            suites: >-
+              *.original.*
+              -*.original.SplitContainerSuite -*.original.LeapSuite
+              -*.original.DfSuite -*.original.PersistentDfSuite -*.original.TwoPhaseSuite -*.original.UdpMonitorSuite
+    name: original (${{ matrix.name }})
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # バージョンをタグから決めるため
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      # 画面を開くテストがあるので、仮の画面を用意します
+      - run: xvfb-run -a sbt --server --batch "it/testOnly $SUITES"
+        env:
+          SUITES: ${{ matrix.suites }}

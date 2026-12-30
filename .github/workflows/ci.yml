@@ -42,7 +42,7 @@ jobs:
           check jade-on-pekko 'GNU LESSER'
           check jade-on-pekko-iiop 'GNU LESSER'
 
-  # オリジナルの JADE や IIOP との通信を確かめる結合テスト
+  # オリジナルの JADE や IIOP との通信を確かめる結合テスト。公式の JADE のテストは original.yml で動かします
   it:
     runs-on: ubuntu-latest
     steps:
@@ -50,7 +50,7 @@ jobs:
         with:
           fetch-depth: 0 # バージョンをタグから決めるため
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-      - run: sbt --server --batch it/test
+      - run: sbt --server --batch 'it/testOnly -*.original.*'
 
   # 整形されていなければ失敗する
   scalafmt:
