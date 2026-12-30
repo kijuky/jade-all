@@ -24,6 +24,7 @@ Boston, MA  02111-1307, USA.
 *****************************************************************/
 
 // Modified on 2026-12-27 from the original JADE 4.6.0 source: changed so that IIOP works on Java 25.
+// Modified on 2026-12-30 from the original JADE 4.6.0 source: ports are unsigned, from 0 to 65535.
 
 package jade.mtp.iiop;
 
@@ -514,7 +515,7 @@ Notice that, in the third case, BIG_ENDIAN is assumed by default. In the first a
 
     private String ior;
     private String host;
-    private short port;
+    private int port; // An unsigned 16 bits value
     private String objectKey;
     private String anchor;
 
@@ -684,7 +685,7 @@ Notice that, in the third case, BIG_ENDIAN is assumed by default. In the first a
 	    }
 
 	    // Read 'unsigned short port' field
-	    port = profileBodyCodec.readShort();
+	    port = profileBodyCodec.readShort() & 0xFFFF;
 
 	    // Read 'sequence<octet> object_key' field and convert it
 	    // into a String object
@@ -725,7 +726,7 @@ Notice that, in the third case, BIG_ENDIAN is assumed by default. In the first a
 	throw new MTPException("Invalid URL string");
 
       host = s.substring(0, colonPos);
-      port = Short.parseShort(s.substring(colonPos + 1, slashPos));
+      port = parsePort(s.substring(colonPos + 1, slashPos));
       if(poundPos == -1) {
 	objectKey = s.substring(slashPos + 1, s.length());
 	anchor = "";
@@ -768,7 +769,7 @@ Notice that, in the third case, BIG_ENDIAN is assumed by default. In the first a
       profileBodyCodec.writeOctet(IIOP_MAJOR);
       profileBodyCodec.writeOctet(IIOP_MINOR);
       profileBodyCodec.writeString(host);
-      profileBodyCodec.writeShort(port);
+      profileBodyCodec.writeShort((short)port);
       try {
 	byte[] objKey = objectKey.getBytes("US-ASCII");
 
@@ -816,6 +817,18 @@ Notice that, in the third case, BIG_ENDIAN is assumed by default. In the first a
 
     }
 
+    private static int parsePort(String s) throws MTPException {
+      try {
+	int result = Integer.parseInt(s);
+	if((result >= 0) && (result <= 65535))
+	  return result;
+      }
+      catch(NumberFormatException nfe) {
+	// Not a number: handled below
+      }
+      throw new MTPException("Invalid port number " + s);
+    }
+
     // This method returns true if and only if the supplied byte,
     // interpreted as an US-ASCII encoded character, corresponds to an
     // unreserved URI character. See RFC 2396 for details.
@@ -839,10 +852,7 @@ Notice that, in the third case, BIG_ENDIAN is assumed by default. In the first a
     }
 
     public String getURL() {
-      int portNum = port;
-      if(portNum < 0)
-	portNum += 65536;
-      return "corbaloc::" + host + ":" + portNum + "/" + objectKey;
+      return "corbaloc::" + host + ":" + port + "/" + objectKey;
     }
 
     public String getIOR() {
@@ -977,7 +987,7 @@ Notice that, in the third case, BIG_ENDIAN is assumed by default. In the first a
 
       public short readShort() {
 	setReadAlignment(2);
-	short result = (short)((readBuffer[readIndex++] << 8) + readBuffer[readIndex++]);
+	short result = (short)((readBuffer[readIndex++] << 8) + (readBuffer[readIndex++] & 0xFF));
 	return result;
       }
 
@@ -1039,7 +1049,7 @@ Notice that, in the third case, BIG_ENDIAN is assumed by default. In the first a
 
       public short readShort() {
 	setReadAlignment(2);
-	short result = (short)(readBuffer[readIndex++] + (readBuffer[readIndex++] << 8));
+	short result = (short)((readBuffer[readIndex++] & 0xFF) + (readBuffer[readIndex++] << 8));
 	return result;
       }
 
@@ -1095,7 +1105,7 @@ Notice that, in the third case, BIG_ENDIAN is assumed by default. In the first a
     }
 
     public String getPort() {
-      return Short.toString(port);
+      return Integer.toString(port);
     }
 
     public String getFile() {
