@@ -63,6 +63,7 @@ lazy val root =
     .aggregate(jade, `jade-for-scala`, `jade-common`, `jade-iiop-common`)
     // 実行環境ごとのプラットフォームです
     .aggregate(`jade-on-pekko`, `jade-on-pekko-iiop`)
+    .aggregate(`jade-on-zio`, `jade-on-zio-iiop`)
     .settings(publish / skip := true)
 
 // JADE 本体です。取得元の Java のソースをビルドします
@@ -177,6 +178,21 @@ lazy val `jade-on-pekko-iiop` =
     .dependsOn(`jade-on-pekko` % withTests, `jade-iiop-common`)
     .settings(description := "FIPA IIOP message transport for jade-on-pekko.")
 
+// JADE に依存しない、ZIO の上のプラットフォームです。コーデックは jade-common を Pekko 版と共有します
+lazy val `jade-on-zio` =
+  lgplModule("jade-on-zio")
+    .dependsOn(`jade-common` % withTests)
+    .settings(
+      description := "A FIPA agent platform on ZIO that interoperates with JADE.",
+      libraryDependencies += "dev.zio" %% "zio" % "2.1.28"
+    )
+
+// jade-on-zio に足す IIOP の MTP です
+lazy val `jade-on-zio-iiop` =
+  lgplModule("jade-on-zio-iiop")
+    .dependsOn(`jade-on-zio` % withTests, `jade-iiop-common`)
+    .settings(description := "FIPA IIOP message transport for jade-on-zio.")
+
 // オリジナルの JADE や IIOP との通信を確かめる結合テストです。`sbt it/test` で動かします。
 // 別の JVM を起動して時間がかかるので、root には含めません
 lazy val it =
@@ -185,7 +201,9 @@ lazy val it =
     .dependsOn(
       `jade-for-scala` % withTests,
       `jade-on-pekko` % withTests,
-      `jade-on-pekko-iiop` % withTests
+      `jade-on-pekko-iiop` % withTests,
+      `jade-on-zio` % withTests,
+      `jade-on-zio-iiop` % withTests
     )
     .settings(
       scala3Settings,
