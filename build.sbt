@@ -10,8 +10,12 @@ val lgpl =
 // 出来上がる jar が動く Java のバージョンです。ビルドに使う JDK (.tool-versions) とは別の指定です
 val javaRelease = "25"
 val scala3Version = "3.10.1"
+val pekkoVersion = "2.0.0"
+val pekkoHttpVersion = "2.0.1"
 val parserCombinatorsVersion = "2.5.0"
 val scodecVersion = "2.3.3"
+// Pekko が使う slf4j-api と同じバージョンにします
+val slf4jVersion = "2.0.20"
 
 // テストのユーティリティも使う依存です
 val withTests = "compile->compile;test->test"
@@ -34,9 +38,12 @@ lazy val scala3Settings =
     libraryDependencies += "org.scalameta" %% "munit" % "1.3.7" % Test,
     // JADE の Runtime は JVM に 1 つなので、テストは別の JVM で、スイートを 1 つずつ動かします
     // 失敗したテストだけを表示します
+    // テストは、成功すれば静かに終わります。ログは target の下のファイルに出します
     Test / testOptions += Tests.Argument(TestFrameworks.MUnit, "--log=failure"),
     Test / javaOptions ++= Seq(
-      "--sun-misc-unsafe-memory-access=allow"
+      "--sun-misc-unsafe-memory-access=allow",
+      "-Dpekko.stdout-loglevel=OFF",
+      s"-Dorg.slf4j.simpleLogger.logFile=${(ThisBuild / baseDirectory).value}/target/test-${name.value}.log"
     ),
     Test / fork := true,
     Test / testForkedParallel := false
@@ -53,7 +60,9 @@ lazy val root =
   project
     .in(file("."))
     // JADE と、実行環境によらない部分です
-    .aggregate(jade, `jade-for-scala`, `jade-common`)
+    .aggregate(jade, `jade-for-scala`, `jade-common`, `jade-iiop-common`)
+    // 実行環境ごとのプラットフォームです
+    .aggregate(`jade-on-pekko`, `jade-on-pekko-iiop`)
     .settings(publish / skip := true)
 
 // JADE 本体です。取得元の Java のソースをビルドします
@@ -127,3 +136,43 @@ lazy val `jade-common` =
         "org.scodec" %% "scodec-core" % scodecVersion
       )
     )
+
+// JADE に依存しない、Pekko の上のプラットフォームです。JADE はテストで相手役にするだけです
+lazy val `jade-on-pekko` =
+  lgplModule("jade-on-pekko")
+    .dependsOn(`jade-common` % withTests)
+    .settings(
+      description := "A FIPA agent platform on Apache Pekko that interoperates with JADE.",
+      libraryDependencies ++= Seq(
+        "org.apache.pekko" %% "pekko-actor-typed" % pekkoVersion,
+        "org.apache.pekko" %% "pekko-stream" % pekkoVersion,
+        "org.apache.pekko" %% "pekko-http" % pekkoHttpVersion,
+        // テストで Pekko の警告を出力します。出力先が無いと、警告は捨てられます
+        "org.slf4j" % "slf4j-simple" % slf4jVersion % Test
+      )
+    )
+
+// IIOP の MTP のうち、実行環境によらない部分です。ORB の依存を、IIOP を使う人だけに入れます
+lazy val `jade-iiop-common` =
+  lgplModule("jade-iiop-common")
+    .enablePlugins(IdljPlugin)
+    .dependsOn(`jade-common`)
+    .settings(
+      description := "FIPA IIOP message transport shared by jade-on-pekko-iiop and jade-on-zio-iiop.",
+      libraryDependencies ++= glassfishCorba,
+      // JADE の jar の FIPA.* とぶつからないように、生成する型のパッケージを移します。
+      // 通信で使う型の名前は変わりません
+      idljOptions := Seq(
+        "-fall",
+        "-oldImplBase",
+        "-pkgPrefix",
+        "FIPA",
+        "io.github.kijuky.jade.iiop.common.wire"
+      )
+    )
+
+// jade-on-pekko に足す IIOP の MTP です
+lazy val `jade-on-pekko-iiop` =
+  lgplModule("jade-on-pekko-iiop")
+    .dependsOn(`jade-on-pekko` % withTests, `jade-iiop-common`)
+    .settings(description := "FIPA IIOP message transport for jade-on-pekko.")
